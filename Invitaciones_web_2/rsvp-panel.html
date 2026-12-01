@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel en Vivo de Confirmaciones — Evia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    body { background: #fdf7fa; }
+    .panel-wrap { max-width: 960px; margin: 28px auto 70px; padding: 0 20px; }
+    .panel-header {
+      background: #fff; border: 1px solid var(--border-warm); border-radius: 22px;
+      padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .panel-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .kpi-card {
+      background: #fff; border: 1px solid var(--border-warm); border-radius: 18px;
+      padding: 18px; text-align: center; box-shadow: var(--shadow-xs);
+    }
+    .kpi-val { font-size: 2rem; font-weight: 800; line-height: 1.1; }
+    .kpi-lbl { font-size: 0.74rem; color: var(--ink-500); margin-top: 4px; }
+    .panel-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-warm);
+      background: #fff; font-size: 0.76rem; font-weight: 700; color: var(--ink-600);
+    }
+    .filter-pill.is-active { background: var(--pink-primary); border-color: var(--pink-primary); color: #fff; }
+    .live-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.22); margin-right: 6px;
+    }
+    @media (max-width: 720px) { .panel-kpis { grid-template-columns: repeat(2, 1fr); } }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="panel-wrap">
+    <div class="panel-header">
+      <div>
+        <div style="font-size:0.72rem;font-weight:700;color:#15803d;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">
+          <span class="live-dot"></span> Panel privado en vivo
+        </div>
+        <h1 id="panelEventTitle" style="font-size:1.55rem;font-weight:800;letter-spacing:-0.02em;">Confirmaciones de Asistencia</h1>
+        <p id="panelEventSub" style="font-size:0.8rem;color:var(--ink-500);margin-top:3px;">
+          Las respuestas de tus invitados aparecen aquí automáticamente en tiempo real.
+        </p>
+      </div>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="index.html" class="btn-white-pill" style="padding:9px 14px;font-size:0.78rem;">← Inicio</a>
+        <button type="button" id="exportCsvBtn" class="btn-outline-pink" style="padding:9px 16px;font-size:0.78rem;">📥 Exportar Excel (CSV)</button>
+        <button type="button" id="printPdfBtn" class="btn-primary btn-primary--sm">📄 Libro de mensajes PDF</button>
+      </div>
+    </div>
+
+    <div class="panel-kpis">
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:#15803d;" id="kpiYes">0</div>
+        <div class="kpi-lbl">Personas confirmadas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:#d97706;" id="kpiMaybe">0</div>
+        <div class="kpi-lbl">Por confirmar (Tal vez)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--ink-500);" id="kpiNo">0</div>
+        <div class="kpi-lbl">No podrán asistir</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--pink-primary);" id="kpiTotal">0</div>
+        <div class="kpi-lbl">Respuestas totales</div>
+      </div>
+    </div>
+
+    <div class="rsvp-card">
+      <div class="rsvp-bar" style="height:10px;margin-bottom:14px;">
+        <div class="rsvp-bar__seg rsvp-bar__seg--yes" id="pBarYes" style="width:0%"></div>
+        <div class="rsvp-bar__seg rsvp-bar__seg--maybe" id="pBarMaybe" style="width:0%"></div>
+        <div class="rsvp-bar__seg rsvp-bar__seg--no" id="pBarNo" style="width:0%"></div>
+      </div>
+
+      <div class="panel-toolbar no-print">
+        <div class="filter-pills">
+          <button type="button" class="filter-pill is-active" data-filter="all">Todos</button>
+          <button type="button" class="filter-pill" data-filter="yes">Vienen</button>
+          <button type="button" class="filter-pill" data-filter="maybe">Tal vez</button>
+          <button type="button" class="filter-pill" data-filter="no">No pueden</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="search" id="panelSearch" placeholder="Buscar invitado..." class="ai-chat-input__field" style="width:190px;padding:7px 12px;" />
+          <button type="button" id="addManualBtn" class="btn-outline-pink" style="padding:7px 12px;font-size:0.74rem;">+ Agregar manual</button>
+        </div>
+      </div>
+
+      <!-- Quick Manual Add Drawer -->
+      <form id="manualForm" class="no-print" style="display:none;margin-bottom:16px;padding:14px;border-radius:14px;background:#fdf6fa;border:1px solid var(--pink-border);">
+        <div style="display:grid;grid-template-columns:1.2fr 0.9fr 0.7fr 1.2fr auto;gap:8px;align-items:end;">
+          <div>
+            <label style="font-size:0.68rem;font-weight:700;display:block;margin-bottom:3px;">Nombre</label>
+            <input id="mName" required placeholder="Ej. Familia Gómez" class="ai-chat-input__field" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:0.68rem;font-weight:700;display:block;margin-bottom:3px;">Estado</label>
+            <select id="mStatus" class="ai-chat-input__field" style="width:100%;">
+              <option value="yes">Sí asiste</option>
+              <option value="maybe">Tal vez</option>
+              <option value="no">No puede</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.68rem;font-weight:700;display:block;margin-bottom:3px;">Lugares</label>
+            <input id="mGuests" type="number" min="1" max="15" value="2" class="ai-chat-input__field" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:0.68rem;font-weight:700;display:block;margin-bottom:3px;">Mensaje</label>
+            <input id="mMsg" placeholder="Opcional..." class="ai-chat-input__field" style="width:100%;" />
+          </div>
+          <button type="submit" class="btn-primary btn-primary--sm">Agregar</button>
+        </div>
+      </form>
+
+      <div class="rsvp-list" id="panelGuestList"></div>
+    </div>
+  </div>
+
+  <script src="js/rsvp-engine.js"></script>
+  <script>
+    (function () {
+      const RSVP = window.EviaRSVP;
+      const params = new URLSearchParams(window.location.search);
+      const eventId = params.get('event') || 'demo-evia';
+      const titleParam = params.get('title');
+      const sheetUrl = params.get('sheet') || '';
+
+      const savedEv = RSVP.getEventById(eventId);
+      const eventTitle = titleParam || (savedEv && savedEv.title) || 'Camila & Mateo · Demo en vivo';
+      document.getElementById('panelEventTitle').textContent = `Confirmaciones · ${eventTitle}`;
+      if (sheetUrl) {
+        document.getElementById('panelEventSub').textContent = 'Sincronizado en la nube con Google Sheets ($0 costo) + actualización en vivo.';
+      }
+
+      let activeFilter = 'all';
+      let searchTerm = '';
+
+      function render() {
+        const all = RSVP.getRsvps(eventId, eventId === 'demo-evia');
+        const sum = RSVP.summarizeRsvps(all);
+
+        document.getElementById('kpiYes').textContent = sum.yesPeople;
+        document.getElementById('kpiMaybe').textContent = sum.maybePeople;
+        document.getElementById('kpiNo').textContent = sum.noCount;
+        document.getElementById('kpiTotal').textContent = sum.totalResponses;
+
+        document.getElementById('pBarYes').style.width = `${sum.yesPct}%`;
+        document.getElementById('pBarMaybe').style.width = `${sum.maybePct}%`;
+        document.getElementById('pBarNo').style.width = `${sum.noPct}%`;
+
+        const filtered = all.filter((item) => {
+          if (activeFilter !== 'all' && item.status !== activeFilter) return false;
+          if (searchTerm && !(item.name + ' ' + item.message).toLowerCase().includes(searchTerm)) return false;
+          return true;
+        });
+
+        const listEl = document.getElementById('panelGuestList');
+        if (!filtered.length) {
+          listEl.innerHTML = '<p style="text-align:center;color:var(--ink-400);font-size:0.84rem;padding:28px 0;">Aún no hay confirmaciones en este filtro.</p>';
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((ev) => {
+            const badge =
+              ev.status === 'yes' ? `Viene · ${ev.guests}` :
+              ev.status === 'maybe' ? `Tal vez · ${ev.guests}` : 'No puede';
+            const when = new Date(ev.createdAt).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            return `
+              <div class="rsvp-row">
+                <div>
+                  <div class="rsvp-row__name">${ev.name}</div>
+                  ${ev.message ? `<div class="rsvp-row__msg">"${ev.message}"</div>` : ''}
+                  <div style="font-size:0.66rem;color:var(--ink-400);margin-top:3px;">${when}</div>
+                </div>
+                <span class="rsvp-pill rsvp-pill--${ev.status}">${badge}</span>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          activeFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      document.getElementById('panelSearch').addEventListener('input', (e) => {
+        searchTerm = e.target.value.trim().toLowerCase();
+        render();
+      });
+
+      document.getElementById('addManualBtn').addEventListener('click', () => {
+        const f = document.getElementById('manualForm');
+        f.style.display = f.style.display === 'none' ? 'block' : 'none';
+      });
+
+      document.getElementById('manualForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await RSVP.submitRsvp(
+          eventId,
+          {
+            name: document.getElementById('mName').value,
+            status: document.getElementById('mStatus').value,
+            guests: Number(document.getElementById('mGuests').value) || 1,
+            message: document.getElementById('mMsg').value
+          },
+          sheetUrl
+        );
+        e.target.reset();
+        e.target.style.display = 'none';
+        render();
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const all = RSVP.getRsvps(eventId, eventId === 'demo-evia');
+        RSVP.exportRsvpsToCSV(all, `confirmaciones-${eventId}.csv`);
+      });
+
+      document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
+
+      render();
+      RSVP.subscribe(() => render());
+
+      // Sync from Google Sheets if connected
+      if (sheetUrl) {
+        RSVP.fetchCloudRsvps(sheetUrl, eventId).then(() => render());
+        setInterval(() => {
+          RSVP.fetchCloudRsvps(sheetUrl, eventId).then(() => render());
+        }, 15000);
+      }
+    })();
+  </script>
+</body>
+</html>

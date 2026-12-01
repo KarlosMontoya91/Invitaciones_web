@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evia CRM — Gestor de Invitaciones, Plantillas y QR Dinámico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    body { background: #faf7fa; color: var(--ink-900); }
+    .crm-top {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle); padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .crm-grid {
+      max-width: 1320px; margin: 24px auto 60px; padding: 0 20px;
+      display: grid; grid-template-columns: 270px 1fr 370px; gap: 20px; align-items: start;
+    }
+    .crm-panel {
+      background: #fff; border: 1px solid var(--border-warm);
+      border-radius: 20px; padding: 20px; box-shadow: var(--shadow-sm);
+    }
+    .crm-panel h2 { font-size: 0.96rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .crm-field { margin-bottom: 12px; }
+    .crm-field label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--ink-600); margin-bottom: 5px; }
+    .crm-field input, .crm-field select, .crm-field textarea {
+      width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border-warm);
+      background: #fcfafd; font-size: 0.82rem; color: var(--ink-900); outline: none;
+    }
+    .crm-field input:focus, .crm-field select:focus, .crm-field textarea:focus { border-color: var(--pink-primary); background: #fff; }
+    .crm-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .crm-event-item {
+      padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border-subtle);
+      background: #fcfafb; margin-bottom: 8px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .crm-event-item:hover, .crm-event-item.is-active { border-color: var(--pink-primary); background: var(--pink-soft); }
+
+    /* Location & Maps / Waze Box */
+    .crm-subbox {
+      padding: 14px; border-radius: 14px; background: #fcf7fa;
+      border: 1px solid var(--pink-border); margin-bottom: 14px;
+    }
+    .crm-subbox__title {
+      font-size: 0.76rem; font-weight: 800; color: var(--ink-900); margin-bottom: 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .crm-toggle-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .crm-check-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px;
+      border-radius: 999px; border: 1.5px solid var(--border-warm); background: #fff;
+      font-size: 0.75rem; font-weight: 700; color: var(--ink-700); cursor: pointer;
+      user-select: none; transition: all 0.2s ease;
+    }
+    .crm-check-pill input { width: auto; accent-color: var(--pink-primary); cursor: pointer; }
+    .crm-check-pill.is-checked { border-color: var(--pink-primary); background: var(--pink-soft); color: var(--pink-primary); }
+    .crm-map-url-wrap { margin-top: 8px; }
+    .crm-map-url-wrap.is-hidden { display: none; }
+
+    /* Custom Local Image Uploader + Auto-Cover Guide */
+    .crm-uploader-card {
+      padding: 14px; border-radius: 16px; background: #fcfafd;
+      border: 1.5px dashed #e2c5d3; transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .crm-uploader-card.is-dragover {
+      border-color: var(--pink-primary); background: var(--pink-soft);
+    }
+    .crm-uploader-layout {
+      display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: start;
+    }
+    .crm-cover-thumb {
+      width: 112px; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden;
+      border: 2px solid #fff; box-shadow: var(--shadow-sm); background: #efe8ed; position: relative;
+    }
+    .crm-cover-thumb img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block;
+    }
+    .crm-cover-thumb__tag {
+      position: absolute; bottom: 5px; left: 5px; right: 5px;
+      background: rgba(24, 20, 31, 0.76); color: #fff; font-size: 0.58rem; font-weight: 700;
+      text-align: center; padding: 2px 4px; border-radius: 6px;
+    }
+    .crm-upload-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .crm-specs-box {
+      font-size: 0.7rem; color: var(--ink-600); line-height: 1.5;
+      background: #fff; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 9px 11px;
+    }
+    .crm-specs-box strong { color: var(--ink-900); }
+    .crm-ratio-status {
+      margin-top: 8px; padding: 7px 10px; border-radius: 9px; font-size: 0.71rem; font-weight: 600;
+      display: none;
+    }
+    .crm-ratio-status.is-ok { display: block; background: #dcfce7; color: #166534; }
+    .crm-ratio-status.is-adapted { display: block; background: #fef3c7; color: #92400e; }
+    .crm-focus-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 9px;
+      font-size: 0.7rem; color: var(--ink-600); font-weight: 700;
+    }
+    .crm-focus-btn {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-warm);
+      background: #fff; color: var(--ink-700); font-size: 0.68rem; font-weight: 700;
+    }
+    .crm-focus-btn.is-active {
+      background: var(--pink-primary); border-color: var(--pink-primary); color: #fff;
+    }
+
+    /* Gallery Manager Grid inside CRM */
+    .crm-gallery-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .crm-gallery-item {
+      position: relative; aspect-ratio: 4 / 3.4; border-radius: 10px; overflow: hidden;
+      border: 1.5px solid #fff; box-shadow: var(--shadow-xs); background: #efe8ed;
+    }
+    .crm-gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .crm-gallery-del {
+      position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(24, 20, 31, 0.78); color: #fff; font-size: 0.65rem; font-weight: 800;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .crm-gallery-del:hover { background: var(--pink-primary); }
+
+    /* Music Mode Selector */
+    .crm-music-modes {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .crm-mode-btn {
+      padding: 8px 6px; border-radius: 11px; border: 1.5px solid var(--border-warm);
+      background: #fff; color: var(--ink-700); font-size: 0.73rem; font-weight: 700;
+      text-align: center; transition: all 0.2s ease;
+    }
+    .crm-mode-btn.is-active {
+      border-color: var(--pink-primary); background: var(--pink-soft); color: var(--pink-primary);
+    }
+    .crm-audio-preview { width: 100%; height: 36px; margin-top: 8px; }
+    @media (max-width: 560px) {
+      .crm-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .crm-music-modes { grid-template-columns: 1fr; }
+    }
+
+    .crm-phone-frame {
+      width: 100%; height: 590px; border-radius: 26px; overflow: hidden;
+      border: 7px solid #18141f; background: #faf6ef; box-shadow: var(--shadow-md);
+    }
+    .crm-phone-frame iframe { width: 100%; height: 100%; border: none; }
+    .crm-qr-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 16px; border-radius: 16px; background: #fdf7fa; border: 1px solid var(--pink-border); margin-top: 14px;
+    }
+    .crm-qr-box { padding: 10px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-xs); }
+    .crm-link-box {
+      width: 100%; font-size: 0.7rem; padding: 8px 10px; border-radius: 9px;
+      background: #fff; border: 1px solid var(--border-warm); color: var(--ink-600);
+      word-break: break-all; max-height: 62px; overflow: auto;
+    }
+    .crm-code-box {
+      background: #18141f; color: #f8f4fb; font-family: monospace; font-size: 0.7rem;
+      padding: 12px; border-radius: 12px; max-height: 180px; overflow: auto; white-space: pre;
+    }
+    @media (max-width: 1120px) { .crm-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) {
+      .crm-row-2, .crm-uploader-layout { grid-template-columns: 1fr; }
+      .crm-cover-thumb { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="crm-top">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-logo__mark">E</span>
+        <span>Evia CRM</span>
+      </a>
+      <span class="beta-badge">0 COSTO · LOCAL + GOOGLE SHEETS</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <a href="index.html" class="btn-outline-pink" style="padding:8px 16px;font-size:0.8rem;">← Volver al sitio</a>
+      <a href="rsvp-panel.html?event=demo-evia" id="crmOpenRsvpPanelBtn" class="btn-white-pill" style="padding:8px 16px;font-size:0.8rem;">📊 Panel RSVP en vivo</a>
+      <button type="button" class="btn-primary btn-primary--sm" id="crmNewEventBtn">+ Nuevo cliente</button>
+    </div>
+  </header>
+
+  <main class="crm-grid">
+    <!-- COLUMN 1: Saved Client Events -->
+    <aside class="crm-panel">
+      <h2>
+        <span>Clientes guardados</span>
+        <span id="crmEventCount" style="font-size:0.74rem;color:var(--pink-primary);">0</span>
+      </h2>
+      <p style="font-size:0.74rem;color:var(--ink-500);margin-bottom:12px;">
+        Gestiona invitaciones reutilizando tus 25 plantillas HTML sin pagar base de datos.
+      </p>
+      <div id="crmEventsList"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-outline-pink" id="crmExportJsonBtn" style="flex:1;padding:7px 10px;font-size:0.72rem;">Respaldar JSON</button>
+        <label class="btn-white-pill" style="flex:1;padding:7px 10px;font-size:0.72rem;cursor:pointer;">
+          Importar
+          <input type="file" id="crmImportJsonInput" accept="application/json" style="display:none;" />
+        </label>
+      </div>
+    </aside>
+
+    <!-- COLUMN 2: Template & Content Editor -->
+    <section class="crm-panel">
+      <h2>
+        <span>Personalizar invitación</span>
+        <span id="crmSaveStatus" style="font-size:0.72rem;color:#15803d;font-weight:700;"></span>
+      </h2>
+
+      <form id="crmEditorForm">
+        <div class="crm-row-2">
+          <div class="crm-field">
+            <label for="fCategory">Categoría de evento</label>
+            <select id="fCategory"></select>
+          </div>
+          <div class="crm-field">
+            <label for="fTemplate">Plantilla HTML (25 disponibles)</label>
+            <select id="fTemplate"></select>
+          </div>
+        </div>
+
+        <div class="crm-row-2">
+          <div class="crm-field">
+            <label for="fTitle">Título / Nombres del festejo</label>
+            <input id="fTitle" type="text" required placeholder="Ej. Camila & Mateo" />
+          </div>
+          <div class="crm-field">
+            <label for="fKicker">Encabezado superior</label>
+            <input id="fKicker" type="text" placeholder="Ej. NOS CASAMOS / MIS XV AÑOS" />
+          </div>
+        </div>
+
+        <div class="crm-row-2">
+          <div class="crm-field">
+            <label for="fDateText">Fecha visible</label>
+            <input id="fDateText" type="text" placeholder="Ej. 18 · 09 · 2027" />
+          </div>
+          <div class="crm-field">
+            <label for="fDateISO">Fecha para cuenta regresiva</label>
+            <input id="fDateISO" type="datetime-local" />
+          </div>
+        </div>
+
+        <div class="crm-field">
+          <label for="fDressCode">Código de vestimenta</label>
+          <input id="fDressCode" type="text" placeholder="Ej. Formal de jardín / Gala de noche" />
+        </div>
+
+        <!-- 1. UBICACIÓN: NOMBRE DEL SALÓN/RECINTO + LINKS SELECTIVOS DE GOOGLE MAPS Y/O WAZE -->
+        <div class="crm-subbox">
+          <div class="crm-subbox__title">📍 Salón o recinto y enlaces de ubicación</div>
+
+          <div class="crm-row-2">
+            <div class="crm-field" style="margin-bottom:8px;">
+              <label for="fVenue">Nombre del salón o recinto</label>
+              <input id="fVenue" type="text" placeholder="Ej. Salón Olimpus / Jardín Los Encinos" />
+            </div>
+            <div class="crm-field" style="margin-bottom:8px;">
+              <label for="fAddress">Dirección o referencia (opcional)</label>
+              <input id="fAddress" type="text" placeholder="Ej. Av. Chapultepec 520, Col. Roma" />
+            </div>
+          </div>
+
+          <div class="crm-toggle-row">
+            <label class="crm-check-pill is-checked" id="pillUseMaps">
+              <input type="checkbox" id="fUseMaps" checked />
+              <span>Agregar link de Google Maps</span>
+            </label>
+            <label class="crm-check-pill is-checked" id="pillUseWaze">
+              <input type="checkbox" id="fUseWaze" checked />
+              <span>Agregar link de Waze</span>
+            </label>
+          </div>
+
+          <div class="crm-field crm-map-url-wrap" id="wrapMapsUrl" style="margin-bottom:8px;">
+            <label for="fMapsUrl">URL de Google Maps</label>
+            <input id="fMapsUrl" type="url" placeholder="https://maps.app.goo.gl/... o https://www.google.com/maps/..." />
+          </div>
+
+          <div class="crm-field crm-map-url-wrap" id="wrapWazeUrl" style="margin-bottom:0;">
+            <label for="fWazeUrl">URL de Waze</label>
+            <input id="fWazeUrl" type="url" placeholder="https://waze.com/ul/..." />
+          </div>
+        </div>
+
+        <div class="crm-field">
+          <label for="fQuote">Frase o mensaje de bienvenida</label>
+          <textarea id="fQuote" rows="2"></textarea>
+        </div>
+
+        <div class="crm-row-2">
+          <div class="crm-field">
+            <label for="fClabe">CLABE / Lluvia de sobres (opcional)</label>
+            <input id="fClabe" type="text" placeholder="0121 8001 5432 8765 09" />
+          </div>
+          <div class="crm-field">
+            <label for="fWhatsapp">WhatsApp del anfitrión (para copia RSVP)</label>
+            <input id="fWhatsapp" type="text" placeholder="5215512345678" />
+          </div>
+        </div>
+
+        <div class="crm-row-2">
+          <div class="crm-field">
+            <label for="fMaxGuests">Cupo por enlace (lugares)</label>
+            <select id="fMaxGuests">
+              <option value="1">1 lugar (Individual)</option>
+              <option value="2">Pareja · 2 lugares</option>
+              <option value="4" selected>Familia · 4 lugares</option>
+              <option value="6">Familia grande · 6 lugares</option>
+              <option value="10">Sin restricción (hasta 10)</option>
+            </select>
+          </div>
+          <div class="crm-field">
+            <label for="fOpening">Animación de apertura</label>
+            <select id="fOpening">
+              <option value="envelope">Sobre 3D + sello de lacre</option>
+              <option value="curtain">Telón elegante + humo</option>
+              <option value="crest">Medallón / destello brillante</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 2. CARGADOR DE IMAGEN PROPIA CON GUÍA DE FORMATO Y AUTO-COVER -->
+        <div class="crm-field">
+          <label>Imagen principal de portada</label>
+          <div class="crm-uploader-card" id="crmDropZone">
+            <div class="crm-uploader-layout">
+              <div class="crm-cover-thumb">
+                <img id="crmCoverThumbImg" src="assets/images/hero-evento-principal.jpg" alt="Vista previa de portada" />
+                <span class="crm-cover-thumb__tag">Cover 3:4</span>
+              </div>
+
+              <div>
+                <div class="crm-upload-actions">
+                  <button type="button" class="btn-primary btn-primary--sm" id="crmAddImageBtn">
+                    📁 Agregar imagen
+                  </button>
+                  <button type="button" class="btn-outline-pink" id="crmResetImageBtn" style="padding:7px 12px;font-size:0.74rem;">
+                    Usar predeterminada
+                  </button>
+                  <input type="file" id="fImageFile" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+                </div>
+
+                <div class="crm-specs-box">
+                  <strong>Recomendaciones para tu portada:</strong><br />
+                  • <strong>Formato sugerido:</strong> JPG o WebP (también acepta PNG).<br />
+                  • <strong>Proporción ideal (ratio):</strong> Vertical <strong>3:4</strong> o <strong>9:16</strong> (ej. 900×1200 px o 1080×1920 px).<br />
+                  • <strong>Peso recomendado:</strong> Menor a 2 MB con rostro/sujeto centrado.<br />
+                  • <em>Si subes una foto horizontal o cuadrada, aplicamos ajuste <strong>Cover</strong> automático sin deformar.</em>
+                </div>
+
+                <div class="crm-ratio-status" id="crmRatioStatus"></div>
+
+                <div class="crm-focus-row">
+                  <span>Enfoque Cover:</span>
+                  <button type="button" class="crm-focus-btn is-active" data-img-focus="center 20%">Superior / Rostros</button>
+                  <button type="button" class="crm-focus-btn" data-img-focus="center center">Centro</button>
+                  <button type="button" class="crm-focus-btn" data-img-focus="center 82%">Inferior</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. GALERÍA DE MOMENTOS (AGREGAR / ELIMINAR FOTOS PROPIAS) -->
+        <div class="crm-subbox">
+          <div class="crm-subbox__title" style="justify-content:space-between;">
+            <span>📸 Galería de momentos (<span id="crmGalleryCount">0</span>/8 fotos)</span>
+            <label class="crm-check-pill is-checked" id="pillShowGallery" style="padding:4px 10px;font-size:0.68rem;">
+              <input type="checkbox" id="fShowGallery" checked />
+              <span>Mostrar galería</span>
+            </label>
+          </div>
+          <div class="crm-upload-actions" style="margin-bottom:6px;">
+            <button type="button" class="btn-primary btn-primary--sm" id="crmAddGalleryBtn">
+              📁 Agregar fotos de galería
+            </button>
+            <button type="button" class="btn-outline-pink" id="crmClearGalleryBtn" style="padding:7px 12px;font-size:0.72rem;">
+              Vaciar
+            </button>
+            <button type="button" class="btn-white-pill" id="crmResetGalleryBtn" style="padding:7px 12px;font-size:0.72rem;">
+              Restaurar
+            </button>
+            <input type="file" id="fGalleryFiles" accept="image/jpeg,image/png,image/webp" multiple style="display:none;" />
+          </div>
+          <p style="font-size:0.68rem;color:var(--ink-500);">
+            Puedes seleccionar varias fotos a la vez (JPG, PNG o WebP). Todas se ajustan automáticamente con encuadre <strong>Cover</strong> sin deformarse.
+          </p>
+          <div class="crm-gallery-grid" id="crmGalleryGrid"></div>
+        </div>
+
+        <!-- 4. MÚSICA DE LA INVITACIÓN (ARCHIVO PROPIO O MELODÍAS PREDEFINIDAS) -->
+        <div class="crm-subbox">
+          <div class="crm-subbox__title">🎵 Música de la invitación</div>
+          <div class="crm-music-modes">
+            <button type="button" class="crm-mode-btn is-active" data-music-mode="preset">🎹 Predefinida</button>
+            <button type="button" class="crm-mode-btn" data-music-mode="custom">📁 Subir canción</button>
+            <button type="button" class="crm-mode-btn" data-music-mode="none">🔇 Sin música</button>
+          </div>
+
+          <!-- Panel Predefinidas -->
+          <div id="crmMusicPresetBox">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <select id="fMusicMood" style="flex:1;">
+                <option value="romantic">🎹 Piano Romántico (Bodas / Aniversario)</option>
+                <option value="waltz">🎻 Vals de Ensueño (XV Años / Gala)</option>
+                <option value="party">🥂 Brindis Lounge (Cumpleaños / Fiesta)</option>
+                <option value="lullaby">🌙 Arpa Dulce (Bautizo / Baby Shower)</option>
+                <option value="classic">✨ Clásico Minimalista (Suave)</option>
+              </select>
+              <button type="button" class="btn-outline-pink" id="crmTestPresetMusicBtn" style="padding:8px 13px;font-size:0.74rem;white-space:nowrap;">
+                ▶ Probar
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel Subir archivo de audio propio -->
+          <div id="crmMusicCustomBox" style="display:none;">
+            <div class="crm-upload-actions" style="margin-bottom:8px;">
+              <button type="button" class="btn-primary btn-primary--sm" id="crmAddAudioBtn">
+                📁 Agregar archivo de audio
+              </button>
+              <span id="crmAudioFileName" style="font-size:0.72rem;color:var(--ink-600);font-weight:600;">Ningún archivo cargado</span>
+              <input type="file" id="fAudioFile" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4,audio/x-m4a,audio/*" style="display:none;" />
+            </div>
+            <div class="crm-field" style="margin-bottom:6px;">
+              <label for="fSongTitle">Nombre visible de la canción en la invitación</label>
+              <input id="fSongTitle" type="text" placeholder="Ej. Nuestra Canción" />
+            </div>
+            <p style="font-size:0.68rem;color:var(--ink-500);">
+              Formatos compatibles: <strong>MP3, M4A, WAV u OGG</strong> (recomendado menor a 8 MB). Se guarda directo en el navegador sin costo.
+            </p>
+            <audio id="crmAudioPreview" class="crm-audio-preview" controls style="display:none;"></audio>
+          </div>
+        </div>
+
+        <div class="crm-field" style="padding:12px;border-radius:14px;background:#fcf6fa;border:1px solid var(--pink-border);">
+          <label for="fSheetUrl">☁️ Enlace gratis de Google Sheets (opcional para RSVP remoto)</label>
+          <input id="fSheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <p style="font-size:0.7rem;color:var(--ink-500);margin-top:6px;">
+            Sin costo y temporal por evento: crea una Hoja de Google por cliente, pega nuestro script y borra la hoja cuando venza el evento.
+            <button type="button" id="toggleScriptBtn" style="color:var(--pink-primary);font-weight:700;text-decoration:underline;">Ver script gratis</button>
+          </p>
+          <div id="gasScriptDrawer" style="display:none;margin-top:8px;">
+            <div class="crm-code-box" id="gasScriptCode"></div>
+            <button type="button" id="copyGasBtn" class="btn-outline-pink" style="margin-top:6px;padding:6px 12px;font-size:0.72rem;">Copiar código Apps Script</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <button type="submit" class="btn-primary" style="flex:1;">Guardar y generar link + QR</button>
+          <button type="button" id="crmPreviewRefreshBtn" class="btn-outline-pink">Actualizar vista</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- COLUMN 3: Live Iframe Preview + Dynamic Scannable QR Download -->
+    <aside class="crm-panel">
+      <h2>
+        <span>Vista previa y QR único</span>
+        <a id="crmOpenFullTab" href="#" target="_blank" rel="noopener" style="font-size:0.72rem;color:var(--pink-primary);font-weight:700;">Abrir completa ↗</a>
+      </h2>
+
+      <div class="crm-phone-frame">
+        <iframe id="crmPreviewIframe" title="Vista previa de invitación personalizada"></iframe>
+      </div>
+
+      <div class="crm-qr-wrap">
+        <div style="font-size:0.78rem;font-weight:800;color:var(--ink-900);">Código QR único de esta invitación</div>
+        <div class="crm-qr-box" id="crmQrContainer"></div>
+        <div class="crm-link-box" id="crmShareUrlBox"></div>
+        <div style="display:flex;gap:8px;width:100%;">
+          <button type="button" class="btn-primary btn-primary--sm" id="crmDownloadQrBtn" style="flex:1;">Descargar QR PNG</button>
+          <button type="button" class="btn-outline-pink" id="crmCopyLinkBtn" style="padding:8px 12px;font-size:0.76rem;">Copiar link</button>
+        </div>
+        <button type="button" class="btn-white-pill" id="crmCopyRsvpPanelBtn" style="width:100%;font-size:0.74rem;padding:8px 12px;">
+          📊 Copiar link privado de confirmaciones (para tu cliente)
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/rsvp-engine.js"></script>
+  <script>
+    (function () {
+      const CAT = window.EVIA_CATALOG;
+      const RSVP = window.EviaRSVP;
+
+      const fCategory = document.getElementById('fCategory');
+      const fTemplate = document.getElementById('fTemplate');
+      const fTitle = document.getElementById('fTitle');
+      const fKicker = document.getElementById('fKicker');
+      const fDateText = document.getElementById('fDateText');
+      const fDateISO = document.getElementById('fDateISO');
+      const fVenue = document.getElementById('fVenue');
+      const fDressCode = document.getElementById('fDressCode');
+      const fAddress = document.getElementById('fAddress');
+      const fUseMaps = document.getElementById('fUseMaps');
+      const fUseWaze = document.getElementById('fUseWaze');
+      const fMapsUrl = document.getElementById('fMapsUrl');
+      const fWazeUrl = document.getElementById('fWazeUrl');
+      const pillUseMaps = document.getElementById('pillUseMaps');
+      const pillUseWaze = document.getElementById('pillUseWaze');
+      const wrapMapsUrl = document.getElementById('wrapMapsUrl');
+      const wrapWazeUrl = document.getElementById('wrapWazeUrl');
+      const fQuote = document.getElementById('fQuote');
+      const fClabe = document.getElementById('fClabe');
+      const fWhatsapp = document.getElementById('fWhatsapp');
+      const fMaxGuests = document.getElementById('fMaxGuests');
+      const fOpening = document.getElementById('fOpening');
+      const fSheetUrl = document.getElementById('fSheetUrl');
+
+      // Image Uploader DOM
+      const fImageFile = document.getElementById('fImageFile');
+      const crmAddImageBtn = document.getElementById('crmAddImageBtn');
+      const crmResetImageBtn = document.getElementById('crmResetImageBtn');
+      const crmDropZone = document.getElementById('crmDropZone');
+      const crmCoverThumbImg = document.getElementById('crmCoverThumbImg');
+      const crmRatioStatus = document.getElementById('crmRatioStatus');
+      const focusBtns = document.querySelectorAll('[data-img-focus]');
+
+      // Gallery Manager DOM
+      const fShowGallery = document.getElementById('fShowGallery');
+      const pillShowGallery = document.getElementById('pillShowGallery');
+      const fGalleryFiles = document.getElementById('fGalleryFiles');
+      const crmAddGalleryBtn = document.getElementById('crmAddGalleryBtn');
+      const crmClearGalleryBtn = document.getElementById('crmClearGalleryBtn');
+      const crmResetGalleryBtn = document.getElementById('crmResetGalleryBtn');
+      const crmGalleryGrid = document.getElementById('crmGalleryGrid');
+      const crmGalleryCount = document.getElementById('crmGalleryCount');
+
+      // Music Manager DOM
+      const musicModeBtns = document.querySelectorAll('[data-music-mode]');
+      const crmMusicPresetBox = document.getElementById('crmMusicPresetBox');
+      const crmMusicCustomBox = document.getElementById('crmMusicCustomBox');
+      const fMusicMood = document.getElementById('fMusicMood');
+      const crmTestPresetMusicBtn = document.getElementById('crmTestPresetMusicBtn');
+      const crmAddAudioBtn = document.getElementById('crmAddAudioBtn');
+      const fAudioFile = document.getElementById('fAudioFile');
+      const crmAudioFileName = document.getElementById('crmAudioFileName');
+      const fSongTitle = document.getElementById('fSongTitle');
+      const crmAudioPreview = document.getElementById('crmAudioPreview');
+
+      const iframe = document.getElementById('crmPreviewIframe');
+      const qrContainer = document.getElementById('crmQrContainer');
+      const shareUrlBox = document.getElementById('crmShareUrlBox');
+      const openFullTab = document.getElementById('crmOpenFullTab');
+      const openRsvpPanelBtn = document.getElementById('crmOpenRsvpPanelBtn');
+      const saveStatus = document.getElementById('crmSaveStatus');
+
+      let activeEventId = null;
+      let currentImageSrc = '';
+      let currentImagePosition = 'center 20%';
+      let uploadedRawImageObj = null;
+      let currentGallery = [];
+      let currentMusicMode = 'preset'; // 'preset' | 'custom' | 'none'
+      let pendingAudioBlob = null;
+      let pendingAudioName = '';
+      let previewAudioObjUrl = null;
+
+      // Mini Web Audio Tester for Predefined Melodies inside CRM
+      let presetCtx = null, presetTimer = null, isPresetTesting = false;
+      const PRESET_SCALES = {
+        romantic: [261.63, 329.63, 392.0, 493.88, 523.25, 440.0, 349.23, 392.0],
+        waltz: [293.66, 369.99, 440.0, 587.33, 493.88, 369.99, 329.63, 440.0],
+        party: [329.63, 392.0, 493.88, 587.33, 659.25, 587.33, 493.88, 440.0],
+        lullaby: [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0],
+        classic: [220.0, 261.63, 329.63, 392.0, 329.63, 261.63, 246.94, 329.63]
+      };
+      function stopPresetTest() {
+        isPresetTesting = false;
+        if (presetTimer) { clearTimeout(presetTimer); presetTimer = null; }
+        if (crmTestPresetMusicBtn) crmTestPresetMusicBtn.textContent = '▶ Probar';
+      }
+      function togglePresetTest() {
+        if (isPresetTesting) { stopPresetTest(); return; }
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!presetCtx) presetCtx = new AC();
+          if (presetCtx.state === 'suspended') presetCtx.resume();
+          isPresetTesting = true;
+          crmTestPresetMusicBtn.textContent = '⏹ Detener';
+          const mood = fMusicMood.value;
+          const notes = PRESET_SCALES[mood] || PRESET_SCALES.romantic;
+          const beat = mood === 'party' ? 460 : mood === 'lullaby' ? 760 : 620;
+          let i = 0;
+          const loop = () => {
+            if (!isPresetTesting) return;
+            const now = presetCtx.currentTime;
+            const osc = presetCtx.createOscillator();
+            const g = presetCtx.createGain();
+            osc.type = mood === 'party' ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(notes[i % notes.length], now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.0006, now + 1.4);
+            osc.connect(g); g.connect(presetCtx.destination);
+            osc.start(now); osc.stop(now + 1.45);
+            i++;
+            presetTimer = setTimeout(loop, beat);
+          };
+          loop();
+        } catch (_) { stopPresetTest(); }
+      }
+      crmTestPresetMusicBtn.addEventListener('click', togglePresetTest);
+      fMusicMood.addEventListener('change', () => {
+        if (isPresetTesting) { stopPresetTest(); togglePresetTest(); }
+        refreshPreviewAndQR();
+      });
+
+      function syncMusicModeUI() {
+        stopPresetTest();
+        musicModeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.musicMode === currentMusicMode));
+        crmMusicPresetBox.style.display = currentMusicMode === 'preset' ? 'block' : 'none';
+        crmMusicCustomBox.style.display = currentMusicMode === 'custom' ? 'block' : 'none';
+      }
+
+      musicModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentMusicMode = btn.dataset.musicMode;
+          syncMusicModeUI();
+          refreshPreviewAndQR();
+        });
+      });
+
+      function showAudioPreviewBlob(blob, label) {
+        if (previewAudioObjUrl) {
+          try { URL.revokeObjectURL(previewAudioObjUrl); } catch (_) {}
+        }
+        if (blob) {
+          previewAudioObjUrl = URL.createObjectURL(blob);
+          crmAudioPreview.src = previewAudioObjUrl;
+          crmAudioPreview.style.display = 'block';
+          crmAudioFileName.textContent = `✓ ${label || 'Canción cargada'}`;
+        } else {
+          crmAudioPreview.removeAttribute('src');
+          crmAudioPreview.style.display = 'none';
+          crmAudioFileName.textContent = 'Ningún archivo cargado';
+        }
+      }
+
+      crmAddAudioBtn.addEventListener('click', () => fAudioFile.click());
+      fAudioFile.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        pendingAudioBlob = file;
+        pendingAudioName = file.name;
+        const cleanTitle = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+        if (!fSongTitle.value.trim()) fSongTitle.value = cleanTitle;
+        currentMusicMode = 'custom';
+        syncMusicModeUI();
+        showAudioPreviewBlob(file, file.name);
+
+        const payload = buildPayload();
+        const saved = RSVP.saveEvent(payload);
+        activeEventId = saved.id;
+        await RSVP.saveAudio(activeEventId, file, file.name);
+        renderSavedEvents();
+        refreshPreviewAndQR();
+        fAudioFile.value = '';
+      });
+
+      // ======================================================================
+      // GALLERY MULTI-PHOTO MANAGER (Smart 4:3 Cover Resize + Add/Remove)
+      // ======================================================================
+      function renderGalleryCanvas(img) {
+        const targetW = 720, targetH = 580;
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW; canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        const srcRatio = img.naturalWidth / img.naturalHeight;
+        const dstRatio = targetW / targetH;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+        if (srcRatio > dstRatio) {
+          sw = img.naturalHeight * dstRatio;
+          sx = (img.naturalWidth - sw) * 0.5;
+        } else {
+          sh = img.naturalWidth / dstRatio;
+          sy = (img.naturalHeight - sh) * 0.35;
+        }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+        return canvas.toDataURL('image/jpeg', 0.8);
+      }
+
+      function renderGalleryUI() {
+        pillShowGallery.classList.toggle('is-checked', fShowGallery.checked);
+        crmGalleryCount.textContent = String(currentGallery.length);
+        if (!currentGallery.length) {
+          crmGalleryGrid.innerHTML = '<div style="grid-column:1/-1;font-size:0.72rem;color:var(--ink-400);padding:10px 0;">Sin fotos en galería. Presiona "Agregar fotos de galería" para subir imágenes.</div>';
+          return;
+        }
+        crmGalleryGrid.innerHTML = currentGallery
+          .map(
+            (src, idx) => `
+            <div class="crm-gallery-item">
+              <img src="${src}" alt="Galería ${idx + 1}" />
+              <button type="button" class="crm-gallery-del" data-del-gal="${idx}" title="Quitar foto">✕</button>
+            </div>
+          `
+          )
+          .join('');
+        crmGalleryGrid.querySelectorAll('[data-del-gal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentGallery.splice(Number(btn.dataset.delGal), 1);
+            renderGalleryUI();
+            const saved = RSVP.saveEvent(buildPayload());
+            activeEventId = saved.id;
+            renderSavedEvents();
+            refreshPreviewAndQR();
+          });
+        });
+      }
+
+      fShowGallery.addEventListener('change', () => {
+        renderGalleryUI();
+        refreshPreviewAndQR();
+      });
+
+      crmAddGalleryBtn.addEventListener('click', () => fGalleryFiles.click());
+      fGalleryFiles.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/'));
+        if (!files.length) return;
+        const remaining = Math.max(0, 8 - currentGallery.length);
+        const batch = files.slice(0, remaining);
+        let done = 0;
+        batch.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              currentGallery.push(renderGalleryCanvas(img));
+              done++;
+              if (done === batch.length) {
+                fShowGallery.checked = true;
+                renderGalleryUI();
+                const saved = RSVP.saveEvent(buildPayload());
+                activeEventId = saved.id;
+                renderSavedEvents();
+                refreshPreviewAndQR();
+              }
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+        fGalleryFiles.value = '';
+      });
+
+      crmClearGalleryBtn.addEventListener('click', () => {
+        currentGallery = [];
+        renderGalleryUI();
+        const saved = RSVP.saveEvent(buildPayload());
+        activeEventId = saved.id;
+        renderSavedEvents();
+        refreshPreviewAndQR();
+      });
+
+      crmResetGalleryBtn.addEventListener('click', () => {
+        const tpl = CAT.templates.find((t) => t.id === fTemplate.value) || CAT.templates[0];
+        currentGallery = Array.isArray(tpl.gallery) ? tpl.gallery.slice() : [tpl.image];
+        fShowGallery.checked = true;
+        renderGalleryUI();
+        refreshPreviewAndQR();
+      });
+
+      // Populate categories
+      CAT.categories.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `${c.emoji} ${c.label}`;
+        fCategory.appendChild(opt);
+      });
+
+      function syncMapToggleUI() {
+        pillUseMaps.classList.toggle('is-checked', fUseMaps.checked);
+        pillUseWaze.classList.toggle('is-checked', fUseWaze.checked);
+        wrapMapsUrl.classList.toggle('is-hidden', !fUseMaps.checked);
+        wrapWazeUrl.classList.toggle('is-hidden', !fUseWaze.checked);
+      }
+
+      fUseMaps.addEventListener('change', () => { syncMapToggleUI(); refreshPreviewAndQR(); });
+      fUseWaze.addEventListener('change', () => { syncMapToggleUI(); refreshPreviewAndQR(); });
+
+      // ======================================================================
+      // SMART AUTO-COVER CANVAS IMAGE ADAPTER (Handles any aspect ratio!)
+      // ======================================================================
+      function renderCoverCanvasFromImage(img, focusPos) {
+        const targetW = 900;
+        const targetH = 1200; // Ideal 3:4 portrait cover
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+
+        const srcRatio = img.naturalWidth / img.naturalHeight;
+        const dstRatio = targetW / targetH;
+        let sx = 0, sy = 0, sWidth = img.naturalWidth, sHeight = img.naturalHeight;
+
+        // Vertical anchor bias based on chosen focal point
+        const yBias = focusPos === 'center 20%' ? 0.18 : focusPos === 'center 82%' ? 0.82 : 0.5;
+
+        if (srcRatio > dstRatio) {
+          // Landscape / wider photo -> center-crop horizontally so it fills cover without stretching!
+          sWidth = img.naturalHeight * dstRatio;
+          sx = (img.naturalWidth - sWidth) * 0.5;
+        } else if (srcRatio < dstRatio) {
+          // Ultra-tall photo -> crop vertically respecting focal bias
+          sHeight = img.naturalWidth / dstRatio;
+          sy = (img.naturalHeight - sHeight) * yBias;
+        }
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, targetW, targetH);
+        return canvas.toDataURL('image/jpeg', 0.85);
+      }
+
+      function handleUploadedFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            uploadedRawImageObj = img;
+            const w = img.naturalWidth;
+            const h = img.naturalHeight;
+            const ratio = w / h;
+            const idealRatio = 3 / 4; // 0.75
+            const isCloseToIdeal = Math.abs(ratio - idealRatio) <= 0.14;
+
+            // Always adapt to crisp 3:4 Cover JPEG (~100KB) so any format/ratio fits perfectly & persists cleanly
+            currentImageSrc = renderCoverCanvasFromImage(img, currentImagePosition);
+            crmCoverThumbImg.src = currentImageSrc;
+            crmCoverThumbImg.style.objectPosition = currentImagePosition;
+
+            if (isCloseToIdeal) {
+              crmRatioStatus.className = 'crm-ratio-status is-ok';
+              crmRatioStatus.textContent = `✓ Imagen cargada (${w}×${h} px) · Proporción vertical óptima para portada.`;
+            } else {
+              const orientation = ratio > 1.08 ? 'horizontal' : ratio > 0.9 ? 'cuadrada' : 'muy alta';
+              crmRatioStatus.className = 'crm-ratio-status is-adapted';
+              crmRatioStatus.textContent = `✨ Foto ${orientation} (${w}×${h} px) adaptada automáticamente con encuadre Cover 3:4 sin deformar.`;
+            }
+
+            // Persist immediately so iframe & full tab render the uploaded photo cleanly!
+            const payload = buildPayload();
+            const saved = RSVP.saveEvent(payload);
+            activeEventId = saved.id;
+            renderSavedEvents();
+            refreshPreviewAndQR();
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      crmAddImageBtn.addEventListener('click', () => fImageFile.click());
+      fImageFile.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleUploadedFile(e.target.files[0]);
+        fImageFile.value = '';
+      });
+
+      // Drag & drop support on uploader box
+      ['dragenter', 'dragover'].forEach((evt) => {
+        crmDropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          crmDropZone.classList.add('is-dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        crmDropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          crmDropZone.classList.remove('is-dragover');
+        });
+      });
+      crmDropZone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleUploadedFile(file);
+      });
+
+      crmResetImageBtn.addEventListener('click', () => {
+        const tpl = CAT.templates.find((t) => t.id === fTemplate.value) || CAT.templates[0];
+        uploadedRawImageObj = null;
+        currentImageSrc = tpl.image;
+        crmCoverThumbImg.src = tpl.image;
+        crmRatioStatus.className = 'crm-ratio-status';
+        crmRatioStatus.textContent = '';
+        refreshPreviewAndQR();
+      });
+
+      focusBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          focusBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          currentImagePosition = btn.dataset.imgFocus;
+          crmCoverThumbImg.style.objectPosition = currentImagePosition;
+
+          if (uploadedRawImageObj) {
+            currentImageSrc = renderCoverCanvasFromImage(uploadedRawImageObj, currentImagePosition);
+            crmCoverThumbImg.src = currentImageSrc;
+            const saved = RSVP.saveEvent(buildPayload());
+            activeEventId = saved.id;
+          }
+          refreshPreviewAndQR();
+        });
+      });
+
+      function populateTemplates(catId, selectedTplId) {
+        fTemplate.innerHTML = '';
+        const list = CAT.templates.filter((t) => t.category === catId);
+        list.forEach((t) => {
+          const opt = document.createElement('option');
+          opt.value = t.id;
+          opt.textContent = t.name;
+          fTemplate.appendChild(opt);
+        });
+        if (selectedTplId && list.some((t) => t.id === selectedTplId)) {
+          fTemplate.value = selectedTplId;
+        }
+      }
+
+      function loadTemplateDefaults(tplId) {
+        const tpl = CAT.templates.find((t) => t.id === tplId) || CAT.templates[0];
+        fTitle.value = tpl.title;
+        fKicker.value = tpl.kicker;
+        fDateText.value = tpl.dateText;
+        fDateISO.value = (tpl.targetDateISO || '2027-09-18T17:00').slice(0, 16);
+        fVenue.value = tpl.venue;
+        fDressCode.value = tpl.dressCode || '';
+        fAddress.value = tpl.address || '';
+        fUseMaps.checked = true;
+        fUseWaze.checked = true;
+        fMapsUrl.value = '';
+        fWazeUrl.value = '';
+        syncMapToggleUI();
+        fQuote.value = tpl.quote || '';
+        fClabe.value = tpl.clabe || '';
+        fOpening.value = tpl.openingStyle || 'envelope';
+        uploadedRawImageObj = null;
+        currentImageSrc = tpl.image;
+        currentImagePosition = 'center 20%';
+        crmCoverThumbImg.src = tpl.image;
+        crmCoverThumbImg.style.objectPosition = currentImagePosition;
+        crmRatioStatus.className = 'crm-ratio-status';
+        crmRatioStatus.textContent = '';
+
+        // Gallery & Music defaults
+        fShowGallery.checked = true;
+        currentGallery = Array.isArray(tpl.gallery) ? tpl.gallery.slice() : [tpl.image];
+        renderGalleryUI();
+
+        currentMusicMode = 'preset';
+        fMusicMood.value = tpl.musicMood || 'romantic';
+        fSongTitle.value = tpl.songTitle || '';
+        pendingAudioBlob = null;
+        pendingAudioName = '';
+        showAudioPreviewBlob(null);
+        syncMusicModeUI();
+
+        refreshPreviewAndQR();
+      }
+
+      function buildPayload() {
+        const tpl = CAT.templates.find((t) => t.id === fTemplate.value) || CAT.templates[0];
+        const evId = activeEventId || ('evt-' + Date.now().toString(36));
+        const presetLabelMap = {
+          romantic: 'Piano Romántico',
+          waltz: 'Vals de Ensueño',
+          party: 'Brindis Lounge',
+          lullaby: 'Arpa Dulce',
+          classic: 'Clásico Suave'
+        };
+        const resolvedSongTitle =
+          currentMusicMode === 'custom'
+            ? (fSongTitle.value.trim() || pendingAudioName.replace(/\.[^.]+$/, '') || 'Nuestra Canción')
+            : (presetLabelMap[fMusicMood.value] || tpl.songTitle || 'Música');
+
+        return {
+          id: evId,
+          eventId: evId,
+          isCustomClientEvent: true,
+          templateId: tpl.id,
+          category: fCategory.value,
+          file: tpl.file,
+          title: fTitle.value.trim() || tpl.title,
+          kicker: fKicker.value.trim() || tpl.kicker,
+          dateText: fDateText.value.trim() || tpl.dateText,
+          targetDateISO: fDateISO.value || tpl.targetDateISO,
+          venue: fVenue.value.trim() || tpl.venue,
+          dressCode: fDressCode.value.trim(),
+          address: fAddress.value.trim(),
+          useMaps: fUseMaps.checked,
+          mapsUrl: fMapsUrl.value.trim(),
+          useWaze: fUseWaze.checked,
+          wazeUrl: fWazeUrl.value.trim(),
+          quote: fQuote.value.trim(),
+          clabe: fClabe.value.trim(),
+          whatsappPhone: fWhatsapp.value.trim(),
+          maxGuests: Number(fMaxGuests.value) || 4,
+          openingStyle: fOpening.value,
+          image: currentImageSrc || tpl.image,
+          imagePosition: currentImagePosition,
+          showGallery: fShowGallery.checked,
+          gallery: currentGallery.slice(),
+          musicMode: currentMusicMode,
+          musicMood: fMusicMood.value,
+          songTitle: resolvedSongTitle,
+          audioFileName: pendingAudioName,
+          sheetUrl: fSheetUrl.value.trim()
+        };
+      }
+
+      function buildShareUrls(payload) {
+        const baseDir = window.location.href.replace(/crm\.html.*$/i, '');
+        const compactCfg = {
+          eventId: payload.eventId,
+          isCustomClientEvent: true,
+          title: payload.title,
+          kicker: payload.kicker,
+          dateText: payload.dateText,
+          targetDateISO: payload.targetDateISO,
+          venue: payload.venue,
+          dressCode: payload.dressCode,
+          address: payload.address,
+          useMaps: payload.useMaps,
+          mapsUrl: payload.mapsUrl,
+          useWaze: payload.useWaze,
+          wazeUrl: payload.wazeUrl,
+          quote: payload.quote,
+          clabe: payload.clabe,
+          whatsappPhone: payload.whatsappPhone,
+          maxGuests: payload.maxGuests,
+          openingStyle: payload.openingStyle,
+          imagePosition: payload.imagePosition,
+          showGallery: payload.showGallery,
+          musicMode: payload.musicMode,
+          musicMood: payload.musicMood,
+          songTitle: payload.songTitle,
+          sheetUrl: payload.sheetUrl
+        };
+        // Keep base64 local uploads stored in localStorage (by eventId) so URL & QR code stay compact and scannable!
+        if (payload.image && !payload.image.startsWith('data:')) {
+          compactCfg.image = payload.image;
+        }
+        const hasBase64Gallery = Array.isArray(payload.gallery) && payload.gallery.some((g) => g.startsWith('data:'));
+        if (!hasBase64Gallery) {
+          compactCfg.gallery = payload.gallery;
+        }
+        const encoded = RSVP.encodeConfig(compactCfg);
+        const inviteUrl = `${baseDir}${payload.file}?eventId=${encodeURIComponent(payload.eventId)}&p=${payload.maxGuests}&cfg=${encoded}`;
+        const panelUrl = `${baseDir}rsvp-panel.html?event=${encodeURIComponent(payload.eventId)}&title=${encodeURIComponent(payload.title)}${payload.sheetUrl ? '&sheet=' + encodeURIComponent(payload.sheetUrl) : ''}`;
+        return { inviteUrl, panelUrl };
+      }
+
+      function renderQR(url) {
+        qrContainer.innerHTML = '';
+        if (typeof window.QRCode !== 'undefined') {
+          new window.QRCode(qrContainer, {
+            text: url.length > 900 ? url.split('&cfg=')[0] : url,
+            width: 164,
+            height: 164,
+            colorDark: '#18141f',
+            colorLight: '#ffffff',
+            correctLevel: window.QRCode.CorrectLevel.M
+          });
+        } else {
+          qrContainer.textContent = 'QR listo al abrir en línea';
+        }
+      }
+
+      function refreshPreviewAndQR() {
+        const payload = buildPayload();
+        const needsLocalSave =
+          (payload.image && payload.image.startsWith('data:')) ||
+          (Array.isArray(payload.gallery) && payload.gallery.some((g) => g.startsWith('data:'))) ||
+          payload.musicMode === 'custom';
+        if (needsLocalSave) {
+          const saved = RSVP.saveEvent(payload);
+          activeEventId = saved.id;
+        }
+        const { inviteUrl, panelUrl } = buildShareUrls(payload);
+        iframe.src = inviteUrl;
+        openFullTab.href = inviteUrl;
+        openRsvpPanelBtn.href = panelUrl;
+        shareUrlBox.textContent = inviteUrl;
+        renderQR(inviteUrl);
+      }
+
+      function renderSavedEvents() {
+        const listEl = document.getElementById('crmEventsList');
+        const events = RSVP.getEvents();
+        document.getElementById('crmEventCount').textContent = String(events.length);
+        if (!events.length) {
+          listEl.innerHTML = '<p style="font-size:0.76rem;color:var(--ink-400);padding:12px 0;">Aún no guardas clientes. Personaliza una plantilla y presiona Guardar.</p>';
+          return;
+        }
+        listEl.innerHTML = events
+          .map((ev) => {
+            const rsvps = RSVP.getRsvps(ev.id, false);
+            const sum = RSVP.summarizeRsvps(rsvps);
+            return `
+              <div class="crm-event-item ${ev.id === activeEventId ? 'is-active' : ''}" data-load-ev="${ev.id}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:0.82rem;">${ev.title}</strong>
+                  <button type="button" data-del-ev="${ev.id}" title="Eliminar" style="color:var(--ink-400);font-size:0.76rem;">✕</button>
+                </div>
+                <div style="font-size:0.7rem;color:var(--ink-500);margin-top:2px;">${ev.dateText} · ${ev.venue}</div>
+                <div style="font-size:0.68rem;color:#15803d;font-weight:700;margin-top:4px;">✓ ${sum.yesPeople} confirmados</div>
+              </div>
+            `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-load-ev]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            if (e.target.closest('[data-del-ev]')) return;
+            const ev = RSVP.getEventById(el.dataset.loadEv);
+            if (!ev) return;
+            activeEventId = ev.id;
+            fCategory.value = ev.category || 'boda';
+            populateTemplates(fCategory.value, ev.templateId);
+            fTitle.value = ev.title || '';
+            fKicker.value = ev.kicker || '';
+            fDateText.value = ev.dateText || '';
+            fDateISO.value = (ev.targetDateISO || '').slice(0, 16);
+            fVenue.value = ev.venue || '';
+            fDressCode.value = ev.dressCode || '';
+            fAddress.value = ev.address || '';
+            fUseMaps.checked = ev.useMaps !== undefined ? Boolean(ev.useMaps) : true;
+            fMapsUrl.value = ev.mapsUrl || '';
+            fUseWaze.checked = ev.useWaze !== undefined ? Boolean(ev.useWaze) : true;
+            fWazeUrl.value = ev.wazeUrl || '';
+            syncMapToggleUI();
+            fQuote.value = ev.quote || '';
+            fClabe.value = ev.clabe || '';
+            fWhatsapp.value = ev.whatsappPhone || '';
+            fMaxGuests.value = String(ev.maxGuests || 4);
+            fOpening.value = ev.openingStyle || 'envelope';
+            uploadedRawImageObj = null;
+            currentImageSrc = ev.image || '';
+            currentImagePosition = ev.imagePosition || 'center 20%';
+            crmCoverThumbImg.src = currentImageSrc || 'assets/images/hero-evento-principal.jpg';
+            crmCoverThumbImg.style.objectPosition = currentImagePosition;
+            focusBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.imgFocus === currentImagePosition));
+            fShowGallery.checked = ev.showGallery !== undefined ? Boolean(ev.showGallery) : true;
+            currentGallery = Array.isArray(ev.gallery) ? ev.gallery.slice() : [];
+            renderGalleryUI();
+            currentMusicMode = ev.musicMode || 'preset';
+            fMusicMood.value = ev.musicMood || 'romantic';
+            fSongTitle.value = ev.songTitle || '';
+            pendingAudioName = ev.audioFileName || '';
+            pendingAudioBlob = null;
+            syncMusicModeUI();
+            if (currentMusicMode === 'custom') {
+              RSVP.getAudio(ev.id).then((rec) => {
+                if (rec && rec.blob) {
+                  pendingAudioBlob = rec.blob;
+                  pendingAudioName = rec.fileName || ev.audioFileName || 'cancion-personalizada';
+                  showAudioPreviewBlob(rec.blob, pendingAudioName);
+                } else {
+                  showAudioPreviewBlob(null);
+                }
+              });
+            } else {
+              showAudioPreviewBlob(null);
+            }
+            fSheetUrl.value = ev.sheetUrl || '';
+            renderSavedEvents();
+            refreshPreviewAndQR();
+          });
+        });
+
+        listEl.querySelectorAll('[data-del-ev]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            RSVP.deleteEvent(btn.dataset.delEv);
+            RSVP.deleteAudio(btn.dataset.delEv);
+            if (activeEventId === btn.dataset.delEv) activeEventId = null;
+            renderSavedEvents();
+          });
+        });
+      }
+
+      // Bindings
+      fCategory.addEventListener('change', () => {
+        populateTemplates(fCategory.value);
+        loadTemplateDefaults(fTemplate.value);
+      });
+      fTemplate.addEventListener('change', () => loadTemplateDefaults(fTemplate.value));
+
+      document.getElementById('crmEditorForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = buildPayload();
+        const saved = RSVP.saveEvent(payload);
+        activeEventId = saved.id;
+        if (currentMusicMode === 'custom' && pendingAudioBlob) {
+          await RSVP.saveAudio(activeEventId, pendingAudioBlob, pendingAudioName);
+        }
+        saveStatus.textContent = '✓ Guardado y QR actualizado';
+        setTimeout(() => { saveStatus.textContent = ''; }, 2400);
+        renderSavedEvents();
+        refreshPreviewAndQR();
+      });
+
+      document.getElementById('crmPreviewRefreshBtn').addEventListener('click', refreshPreviewAndQR);
+
+      document.getElementById('crmNewEventBtn').addEventListener('click', () => {
+        activeEventId = null;
+        loadTemplateDefaults(fTemplate.value);
+        renderSavedEvents();
+      });
+
+      document.getElementById('crmDownloadQrBtn').addEventListener('click', () => {
+        const canvas = qrContainer.querySelector('canvas');
+        const img = qrContainer.querySelector('img');
+        const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+        if (!dataUrl) return;
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `qr-${(fTitle.value || 'invitacion').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+        a.click();
+      });
+
+      document.getElementById('crmCopyLinkBtn').addEventListener('click', function () {
+        navigator.clipboard && navigator.clipboard.writeText(shareUrlBox.textContent);
+        this.textContent = '✓ Copiado';
+        setTimeout(() => { this.textContent = 'Copiar link'; }, 1600);
+      });
+
+      document.getElementById('crmCopyRsvpPanelBtn').addEventListener('click', function () {
+        navigator.clipboard && navigator.clipboard.writeText(openRsvpPanelBtn.href);
+        this.textContent = '✓ Link privado copiado';
+        setTimeout(() => { this.textContent = '📊 Copiar link privado de confirmaciones (para tu cliente)'; }, 1800);
+      });
+
+      // Apps Script drawer
+      document.getElementById('gasScriptCode').textContent = RSVP.GOOGLE_APPS_SCRIPT_TEMPLATE;
+      document.getElementById('toggleScriptBtn').addEventListener('click', () => {
+        const d = document.getElementById('gasScriptDrawer');
+        d.style.display = d.style.display === 'none' ? 'block' : 'none';
+      });
+      document.getElementById('copyGasBtn').addEventListener('click', function () {
+        navigator.clipboard && navigator.clipboard.writeText(RSVP.GOOGLE_APPS_SCRIPT_TEMPLATE);
+        this.textContent = '✓ Código copiado';
+        setTimeout(() => { this.textContent = 'Copiar código Apps Script'; }, 1600);
+      });
+
+      // Export / Import JSON backup
+      document.getElementById('crmExportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(RSVP.getEvents(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'evia-crm-respaldo.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('crmImportJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const arr = JSON.parse(reader.result);
+            if (Array.isArray(arr)) {
+              arr.forEach((ev) => RSVP.saveEvent(ev));
+              renderSavedEvents();
+            }
+          } catch (_) {}
+        };
+        reader.readAsText(file);
+      });
+
+      // Initial load (support ?tpl=<id> deep link from landing page)
+      const params = new URLSearchParams(window.location.search);
+      const initialTpl = CAT.templates.find((t) => t.id === params.get('tpl')) || CAT.templates[0];
+      fCategory.value = initialTpl.category;
+      populateTemplates(initialTpl.category, initialTpl.id);
+      loadTemplateDefaults(initialTpl.id);
+      renderSavedEvents();
+      RSVP.subscribe(renderSavedEvents);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evia — Invitaciones Digitales Interactivas para Cada Gran Momento</title>
+  <meta name="description" content="Invitaciones digitales interactivas para bodas, XV años, cumpleaños, bautizos y baby showers. Música, efectos premium, QR único y confirmación de asistencia en vivo." />
+
+  <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/invitations.css" />
+  <link rel="preload" as="image" href="assets/images/hero-evento-principal.jpg" />
+</head>
+<body>
+  <!-- ======================================================================
+       TOP NAVIGATION BAR (Login oculto — CTA "Cotizar ahora" + Acceso CRM)
+       ====================================================================== -->
+  <header class="navbar" id="mainNavbar">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="brand-logo" aria-label="Evia Inicio">
+        <span class="brand-logo__mark">E</span>
+        <span>Evia</span>
+      </a>
+
+      <nav class="navbar__links" aria-label="Navegación principal">
+        <a href="#inicio" class="navbar__link is-active">Inicio</a>
+        <a href="#plantillas" class="navbar__link">Plantillas</a>
+        <a href="#precios" class="navbar__link">Paquetes</a>
+        <a href="crm.html" class="navbar__link">Gestor CRM</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button class="btn-primary btn-primary--sm" data-open-quote="Esencial ($2,500)" type="button">
+          Cotizar ahora
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       STICKY 4-CHAPTER SUB-NAV
+       ====================================================================== -->
+  <nav class="chapter-subnav" id="chapterSubnav" aria-label="Etapas de creación">
+    <div class="chapter-subnav__inner">
+      <button class="chapter-subnav__btn is-active" data-chapter-target="cap-disenala" type="button">
+        <span>1 Diséñala</span>
+      </button>
+      <button class="chapter-subnav__btn" data-chapter-target="cap-armala" type="button">
+        <span>2 Ármala</span>
+      </button>
+      <button class="chapter-subnav__btn" data-chapter-target="cap-compartela" type="button">
+        <span>3 Compártela</span>
+      </button>
+      <button class="chapter-subnav__btn" data-chapter-target="cap-quien-viene" type="button">
+        <span>4 Ve quién viene</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ====================================================================
+         HERO + SCROLL-DRIVEN 3D ENVELOPE (FÍSICA CORREGIDA) → IPHONE
+         ==================================================================== -->
+    <section class="hero-story-wrapper" id="inicio">
+      <div class="hero-pin-stage" id="heroPinStage">
+
+        <!-- Hero Headline (Para todo tipo de eventos) -->
+        <div class="hero-header" id="heroHeader">
+          <div class="hero-event-tags" aria-label="Tipos de eventos">
+            <span class="hero-event-tag">💍 Bodas</span>
+            <span class="hero-event-tag">👑 XV Años</span>
+            <span class="hero-event-tag">🥂 Cumpleaños</span>
+            <span class="hero-event-tag">🕊️ Bautizos</span>
+            <span class="hero-event-tag">🧸 Baby Shower</span>
+          </div>
+          <h1 class="hero-title">Invitaciones digitales<br />para cada gran momento</h1>
+          <p class="hero-script">que tus invitados jamás olvidarán</p>
+          <p class="hero-subtitle">
+            Desde el Save the Date hasta la invitación completa, todo en un solo link.
+            Música, mapa, código QR único, itinerario y confirmación en vivo para cualquier celebración.
+          </p>
+          <button class="btn-primary" data-open-quote="Esencial ($2,500)" type="button">
+            Cotizar mi invitación
+          </button>
+        </div>
+
+        <!-- Dynamic Script Header Above Phone -->
+        <div class="phone-stage-caption" id="phoneStageCaption">
+          <span class="phone-stage-caption__text" id="phoneCaptionText">Así la reciben</span>
+        </div>
+
+        <!-- Central Envelope & Phone Transform Stage -->
+        <div class="envelope-phone-stage">
+
+          <!-- 3D Cream Paper Envelope (Triángulo superior abre correctamente hacia arriba) -->
+          <div class="hero-envelope" id="heroEnvelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-liner"></div>
+
+            <!-- Masked Card Slot so card glides cleanly out of the top opening -->
+            <div class="envelope-card-slot">
+              <div class="envelope-card-preview" id="envelopeCard">
+                <img src="assets/images/hero-evento-principal.jpg" alt="Camila y Mateo — Invitación Digital" />
+                <div class="envelope-card-preview__overlay">
+                  <div>
+                    <div class="envelope-card-preview__kicker">NOS CASAMOS</div>
+                    <div class="envelope-card-preview__names">Camila &amp; Mateo</div>
+                  </div>
+                  <div class="envelope-card-preview__date">18 · 09 · 2027</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="envelope-front-left"></div>
+            <div class="envelope-front-right"></div>
+            <div class="envelope-front-bottom"></div>
+
+            <!-- 3D Rotating Top Flap -->
+            <div class="envelope-flap" id="envelopeFlap">
+              <div class="envelope-flap__front"></div>
+              <div class="envelope-flap__back"></div>
+            </div>
+
+            <!-- Wax Seal with Brand Initial E -->
+            <div class="envelope-seal" id="envelopeSeal">E</div>
+          </div>
+
+          <!-- Realistic iPhone Shell with Full Scrubbable Invitation Inside -->
+          <div class="hero-phone-shell" id="heroPhone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen-viewport">
+              <div class="phone-scroll-track" id="phoneScrollTrack">
+                <div class="inv-phone">
+                  <div class="inv-phone__hero">
+                    <img src="assets/images/hero-evento-principal.jpg" alt="Camila y Mateo" class="inv-phone__hero-img" />
+                    <div class="inv-phone__hero-overlay">
+                      <div>
+                        <div class="inv-phone__kicker">NOS CASAMOS</div>
+                        <div class="inv-phone__names">Camila &amp; Mateo</div>
+                      </div>
+                      <div class="inv-phone__date">18 · 09 · 2027</div>
+                    </div>
+                  </div>
+
+                  <div class="inv-phone__section">
+                    <div class="inv-phone__card">
+                      <h3 class="inv-script-heading">Nuestros padres</h3>
+                      <p class="inv-body-serif" style="margin-bottom:10px;">
+                        Con la bendición de Dios y el cariño de nuestras familias
+                      </p>
+                      <div class="inv-micro-caps">PADRES DE LA NOVIA</div>
+                      <p class="inv-parent-name">Roberto Méndez Ruiz</p>
+                      <p class="inv-parent-name" style="margin-bottom:10px;">Laura García de Méndez</p>
+                      <div class="inv-micro-caps">PADRES DEL NOVIO</div>
+                      <p class="inv-parent-name">Jorge Salinas Torres</p>
+                      <p class="inv-parent-name">Patricia López de Salinas</p>
+                    </div>
+
+                    <div class="inv-phone__card">
+                      <div class="inv-micro-caps">FALTAN</div>
+                      <div class="inv-countdown-row">
+                        <div class="inv-countdown-box">
+                          <div class="inv-countdown-val">291</div>
+                          <div class="inv-countdown-unit">Días</div>
+                        </div>
+                        <div class="inv-countdown-box">
+                          <div class="inv-countdown-val">14</div>
+                          <div class="inv-countdown-unit">Horas</div>
+                        </div>
+                        <div class="inv-countdown-box">
+                          <div class="inv-countdown-val">32</div>
+                          <div class="inv-countdown-unit">Min</div>
+                        </div>
+                        <div class="inv-countdown-box">
+                          <div class="inv-countdown-val" id="heroPhoneSec">20</div>
+                          <div class="inv-countdown-unit">Seg</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="inv-phone__card">
+                      <h3 class="inv-script-heading">Detalles</h3>
+                      <p class="inv-parent-name">Jardín Los Encinos</p>
+                      <p class="inv-body-serif">
+                        Av. de los Olivos 450, San Miguel de Allende, Gto.<br />
+                        18 de septiembre de 2027 · 17:00 hrs
+                      </p>
+                      <p class="inv-body-serif" style="margin-top:8px;">
+                        <strong>Código de vestimenta:</strong> Formal de jardín
+                      </p>
+                    </div>
+
+                    <div class="inv-phone__card">
+                      <h3 class="inv-script-heading">Ubicación</h3>
+                      <div class="inv-map-card">
+                        <div class="inv-map-road-1"></div>
+                        <div class="inv-map-road-2"></div>
+                        <div class="inv-map-route"></div>
+                        <div class="inv-map-marker">
+                          <span class="inv-map-marker__dot"></span>
+                          <span class="inv-map-marker__tag">Jardín Los Encinos</span>
+                        </div>
+                      </div>
+                      <span class="inv-btn-outline">Cómo llegar</span>
+                    </div>
+
+                    <div class="inv-phone__card">
+                      <h3 class="inv-script-heading">Itinerario</h3>
+                      <div class="inv-timeline">
+                        <div class="inv-timeline-item">
+                          <div class="inv-timeline-icon"><i data-lucide="church" style="width:13px;height:13px;"></i></div>
+                          <div>
+                            <div class="inv-timeline-time">17:00 HRS</div>
+                            <div class="inv-timeline-name">Ceremonia religiosa</div>
+                            <div class="inv-timeline-place">Capilla de Piedra</div>
+                          </div>
+                        </div>
+                        <div class="inv-timeline-item">
+                          <div class="inv-timeline-icon"><i data-lucide="wine" style="width:13px;height:13px;"></i></div>
+                          <div>
+                            <div class="inv-timeline-time">18:30 HRS</div>
+                            <div class="inv-timeline-name">Cóctel de bienvenida</div>
+                            <div class="inv-timeline-place">Terraza de Olivos</div>
+                          </div>
+                        </div>
+                        <div class="inv-timeline-item">
+                          <div class="inv-timeline-icon"><i data-lucide="sparkles" style="width:13px;height:13px;"></i></div>
+                          <div>
+                            <div class="inv-timeline-time">20:00 HRS</div>
+                            <div class="inv-timeline-name">Recepción y cena</div>
+                            <div class="inv-timeline-place">Jardín Los Encinos</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="inv-phone__card">
+                      <h3 class="inv-script-heading">Música</h3>
+                      <div class="inv-spotify-card">
+                        <img src="assets/images/hero-evento-principal.jpg" alt="Nuestra canción" class="inv-spotify-art" />
+                        <div class="inv-spotify-meta">
+                          <div class="inv-spotify-title">Brindis Eterno</div>
+                          <div class="inv-spotify-artist">Ambientación en vivo</div>
+                        </div>
+                        <div class="inv-spotify-play">
+                          <i data-lucide="play" style="width:12px;height:12px;fill:currentColor;"></i>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="inv-phone__card">
+                      <h3 class="inv-script-heading">Galería</h3>
+                      <div class="inv-gallery-grid">
+                        <img src="assets/images/hero-evento-principal.jpg" alt="Galería 1" loading="lazy" />
+                        <img src="assets/images/boda-editorial-nueva.jpg" alt="Galería 2" loading="lazy" />
+                        <img src="assets/images/couple-engagement-2.jpg" alt="Galería 3" loading="lazy" />
+                        <img src="assets/images/couple-editorial-minimal.jpg" alt="Galería 4" loading="lazy" />
+                      </div>
+                    </div>
+
+                    <div class="inv-phone__card">
+                      <h3 class="inv-script-heading">Confirmación</h3>
+                      <p class="inv-parent-name" style="font-size:0.9rem;">Confirma tu asistencia</p>
+                      <div class="inv-rsvp-form">
+                        <div>
+                          <div class="inv-rsvp-label">TU NOMBRE</div>
+                          <div class="inv-rsvp-input">Nombre y apellido</div>
+                        </div>
+                        <div>
+                          <div class="inv-rsvp-label">¿ASISTIRÁS?</div>
+                          <div class="inv-rsvp-choices">
+                            <span class="inv-rsvp-choice is-selected">Sí, asistiré</span>
+                            <span class="inv-rsvp-choice">Tal vez</span>
+                          </div>
+                        </div>
+                        <div class="inv-rsvp-submit" style="text-align:center;">Enviar confirmación</div>
+                        <div class="inv-rsvp-success">✓ ¡Gracias! Te esperamos.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom HUD -->
+        <div class="hero-bottom-hud">
+          <button class="btn-white-pill hero-open-demo-btn" id="openHeroDemoBtn" data-open-template="boda-editorial-fecha-vino" type="button">
+            <span>Abre la invitación interactiva de Camila &amp; Mateo</span>
+            <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+          </button>
+
+          <div class="scroll-progress-group">
+            <div class="scroll-segments" id="heroScrollSegments">
+              <div class="scroll-segment"><div class="scroll-segment__fill"></div></div>
+              <div class="scroll-segment"><div class="scroll-segment__fill"></div></div>
+              <div class="scroll-segment"><div class="scroll-segment__fill"></div></div>
+              <div class="scroll-segment"><div class="scroll-segment__fill"></div></div>
+            </div>
+            <div class="scroll-hint-label">
+              <span id="heroScrollHintText">Baja para abrirla</span>
+              <i data-lucide="arrow-down" class="scroll-hint-arrow" style="width:13px;height:13px;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SOCIAL PROOF / STATS BAR
+         ==================================================================== -->
+    <section class="stats-section" aria-label="Ventajas de Evia">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-item__value">25+</div>
+            <div class="stat-item__label">plantillas premium<br />para todo evento</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">100%</div>
+            <div class="stat-item__label">personalizables<br />con IA y fotos</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">24-48h</div>
+            <div class="stat-item__label">entrega lista<br />para compartir</div>
+          </div>
+        </div>
+        <p class="stats-footnote">Diseño hecho a tu medida · sin apps que descargar · funciona en cualquier celular</p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 01: DISÉÑALA — AI DESIGNER CON OLLAMA EN TIEMPO REAL
+         ==================================================================== -->
+    <section class="chapter-section" id="cap-disenala">
+      <div class="container">
+        <div class="chapter-header">
+          <span class="chapter-header__num">01</span>
+          <div class="chapter-header__meta">
+            <span class="chapter-header__kicker">CAPÍTULO 1</span>
+            <span class="chapter-header__script">Diséñala</span>
+          </div>
+          <div class="chapter-header__line"></div>
+        </div>
+
+        <div class="section-intro">
+          <span class="pill-badge-new">✦ ASISTENTE CREATIVO CON IA · OLLAMA GRATIS</span>
+          <h2 class="section-title">Cuéntanos tu idea y mira<br />cobrar vida tu portada en segundos</h2>
+          <p class="section-subtitle">
+            Prueba nuestro estudio interactivo conectado a <strong>Ollama (IA gratuita local)</strong> o asistente inteligente:
+            escribe tu evento, sube tu propia foto, cambia colores y pide detalles en tiempo real.
+          </p>
+        </div>
+
+        <!-- Two-Column AI Studio -->
+        <div class="ai-studio" id="aiStudio">
+          <!-- Left: Real Interactive Ollama Chat -->
+          <div class="ai-card">
+            <div class="ai-card__header">
+              <div class="ai-card__title-group">
+                <span>Estudio de portada IA</span>
+                <span class="beta-badge">EN VIVO</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button class="ai-replay-btn" id="ollamaConfigToggle" type="button" title="Configurar conexión Ollama">
+                  <i data-lucide="cpu" style="width:12px;height:12px;"></i>
+                  <span>Ollama</span>
+                </button>
+                <button class="ai-replay-btn" id="aiReplayBtn" type="button" title="Repetir demostración">
+                  <i data-lucide="rotate-ccw" style="width:11px;height:11px;"></i>
+                  <span>Demo</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Ollama Live Status Bar -->
+            <div class="ollama-bar">
+              <span class="ollama-status">
+                <span class="ollama-dot" id="ollamaDot"></span>
+                <span id="ollamaStatusText">Verificando Ollama local...</span>
+              </span>
+              <span style="color:var(--ink-400);font-size:0.68rem;">Escribe o sube tu foto abajo ↓</span>
+            </div>
+
+            <!-- Discreet Ollama Config Panel -->
+            <div class="ollama-config-panel" id="ollamaConfigPanel">
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input type="url" id="ollamaEndpointInput" value="http://localhost:11434" class="ai-chat-input__field" style="flex:1;min-width:160px;padding:6px 10px;" placeholder="http://localhost:11434" />
+                <select id="ollamaModelSelect" class="ai-chat-input__field" style="width:130px;padding:6px 10px;">
+                  <option value="llama3.2">llama3.2</option>
+                  <option value="qwen2.5">qwen2.5</option>
+                  <option value="mistral">mistral</option>
+                  <option value="gemma2">gemma2</option>
+                </select>
+                <button type="button" id="ollamaTestBtn" class="ai-replay-btn">Conectar</button>
+              </div>
+              <p style="font-size:0.68rem;color:var(--ink-500);line-height:1.4;">
+                Tip $0 costo: ejecuta <code>OLLAMA_ORIGINS=* ollama serve</code> en tu PC para generar diseños con Ollama en vivo. Si no está encendido, nuestro motor local responde al instante.
+              </p>
+            </div>
+
+            <div class="ai-chat-feed" id="aiChatFeed" aria-live="polite"></div>
+
+            <form class="ai-chat-input" id="aiChatForm">
+              <label class="ai-chat-input__clip" title="Sube tu propia foto para la portada">
+                <i data-lucide="paperclip" style="width:16px;height:16px;"></i>
+                <input type="file" id="aiPhotoUpload" accept="image/*" style="display:none;" />
+              </label>
+              <input
+                type="text"
+                class="ai-chat-input__field"
+                id="aiChatInput"
+                placeholder="Ej. XV años de Sofía el 20 de mayo en rosa y dorado..."
+                autocomplete="off"
+              />
+              <button class="ai-chat-input__send" type="submit">Crear</button>
+            </form>
+          </div>
+
+          <!-- Right: Live Cover Output -->
+          <div class="ai-card">
+            <div class="ai-card__header">
+              <div class="ai-preview-tabs">
+                <button class="ai-preview-tab is-active" data-preview-mode="cover" type="button">Diseño de portada</button>
+                <button class="ai-preview-tab" data-preview-mode="phone" type="button">Vista celular</button>
+              </div>
+              <button type="button" id="aiSendToQuoteBtn" class="ai-replay-btn">Cotizar esta idea →</button>
+            </div>
+
+            <div class="ai-preview-stage" id="aiPreviewStage">
+              <div class="ai-preview-empty">
+                <i data-lucide="sparkles" style="width:22px;height:22px;color:#d6a7bc;margin-bottom:10px;"></i>
+                <p>Aquí nacerá tu portada en vivo.<br />Cuéntame qué celebran o sube una foto.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-studio-cta">
+          <div class="ai-studio-cta__row">
+            <button class="btn-primary" data-open-quote="Esencial ($2,500)" type="button">Cotizar mi diseño</button>
+            <a href="crm.html" class="ai-studio-cta__link">Abrir gestor de plantillas CRM →</a>
+          </div>
+          <p class="ai-studio-cta__note">Funciona con Ollama gratis en tu equipo o en modo inteligente para cualquier visitante</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TEMPLATE GALLERY — 5 CATEGORÍAS x 5 PLANTILLAS HTML PREMIUM (25 TOTAL)
+         ==================================================================== -->
+    <section class="templates-section" id="plantillas">
+      <div class="container">
+        <div class="section-intro" style="margin-bottom:16px;">
+          <span class="eyebrow">CATÁLOGO INTERACTIVO · 25 PLANTILLAS HTML</span>
+          <h2 class="section-title" style="margin-top:4px;">Elige un diseño para tu invitación</h2>
+          <p class="section-subtitle">
+            Explora 5 estilos premium por categoría. Toca cualquiera para abrir la experiencia real con sobre 3D, humo suave, música y confirmación en vivo.
+          </p>
+        </div>
+
+        <!-- 5 Category Tabs -->
+        <div class="tpl-category-tabs" id="tplCategoryTabs" role="tablist" aria-label="Categorías de invitaciones"></div>
+
+        <!-- 5 Cards Grid for Active Category -->
+        <div class="templates-grid" id="templatesGrid"></div>
+
+        <div style="text-align:center;margin-top:30px;">
+          <a href="crm.html" class="btn-white-pill">
+            <i data-lucide="sliders" style="width:15px;height:15px;"></i>
+            <span>Reutilizar y personalizar textos/fotos en el CRM</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 02: ÁRMALA — FEATURES BENTO GRID
+         ==================================================================== -->
+    <section class="chapter-section" id="cap-armala">
+      <div class="container">
+        <div class="chapter-header">
+          <span class="chapter-header__num">02</span>
+          <div class="chapter-header__meta">
+            <span class="chapter-header__kicker">CAPÍTULO 2</span>
+            <span class="chapter-header__script">Ármala</span>
+          </div>
+          <div class="chapter-header__line"></div>
+        </div>
+
+        <div class="section-intro">
+          <h2 class="section-title">Equipada con todo lo que tu celebración necesita</h2>
+          <p class="section-subtitle">
+            Organiza cada momento en un solo lugar elegante, intuitivo y pensado para que tus invitados disfruten desde el primer toque.
+          </p>
+        </div>
+
+        <div class="bento-grid-top">
+          <article class="bento-card">
+            <div class="bento-visual">
+              <div class="mini-map-widget"><div class="mini-map-pin"></div></div>
+            </div>
+            <div>
+              <h3 class="bento-card__title">Mapa con Google Maps y Waze</h3>
+              <p class="bento-card__desc">Un toque lleva a tus invitados directo al salón o templo sin perderse.</p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-visual">
+              <div class="mini-music-pill">
+                <span class="mini-music-play"><i data-lucide="play" style="width:12px;height:12px;fill:currentColor;"></i></span>
+                <div class="mini-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <div>
+              <h3 class="bento-card__title">Música y efectos premium</h3>
+              <p class="bento-card__desc">Apertura con sobre, humo suave, partículas doradas y melodía ambiental.</p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-visual">
+              <div class="mini-countdown">
+                <div class="mini-countdown__unit"><div class="mini-countdown__num" id="bentoDays">47</div><div class="mini-countdown__lbl">DÍAS</div></div>
+                <div class="mini-countdown__unit"><div class="mini-countdown__num" id="bentoHours">12</div><div class="mini-countdown__lbl">HRS</div></div>
+                <div class="mini-countdown__unit"><div class="mini-countdown__num" id="bentoMins">30</div><div class="mini-countdown__lbl">MIN</div></div>
+              </div>
+            </div>
+            <div>
+              <h3 class="bento-card__title">Cuenta regresiva en vivo</h3>
+              <p class="bento-card__desc">Emociona a tus invitados mostrando cuánto falta para el gran día.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="bento-grid-bottom">
+          <article class="bento-card">
+            <div class="bento-visual" style="height:auto;margin-bottom:20px;">
+              <div class="mini-editor-stage">
+                <div class="mini-editor-names" id="bentoEditorNames">Camila &amp; Mateo</div>
+                <div class="mini-editor-controls">
+                  <button class="mini-editor-dot" style="background:#2b241f;" data-editor-color="#2b241f" type="button" aria-label="Carbón"></button>
+                  <button class="mini-editor-dot" style="background:#b08443;" data-editor-color="#b08443" type="button" aria-label="Dorado"></button>
+                  <button class="mini-editor-dot" style="background:#e81c6e;" data-editor-color="#e81c6e" type="button" aria-label="Magenta"></button>
+                  <button class="mini-editor-dot" style="background:#5b6d49;" data-editor-color="#5b6d49" type="button" aria-label="Olivo"></button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="bento-card__title">100% personalizada a tu evento</h3>
+              <p class="bento-card__desc">Adaptamos tipografías, paleta de colores, fotografías y textos para reflejar tu esencia.</p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-visual" style="height:auto;margin-bottom:20px;">
+              <div class="mini-tags-cloud">
+                <span class="mini-tag-pill">Itinerario</span>
+                <span class="mini-tag-pill">Padres y padrinos</span>
+                <span class="mini-tag-pill">Galería</span>
+                <span class="mini-tag-pill">Mesa de regalos</span>
+                <span class="mini-tag-pill">Lluvia de sobres</span>
+                <span class="mini-tag-pill">Código de vestimenta</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="bento-card__title">
+                <span>Toda la logística en un link</span>
+                <span class="plus-badge">Plus</span>
+              </h3>
+              <p class="bento-card__desc">Cada detalle importante ordenado en secciones claras que tus invitados consultan al instante.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 03: COMPÁRTELA — WHATSAPP + QR DINÁMICO DESCARGABLE
+         ==================================================================== -->
+    <section class="chapter-section" id="cap-compartela" style="padding-top:42px;">
+      <div class="container">
+        <div class="chapter-header">
+          <span class="chapter-header__num">03</span>
+          <div class="chapter-header__meta">
+            <span class="chapter-header__kicker">CAPÍTULO 3</span>
+            <span class="chapter-header__script">Compártela</span>
+          </div>
+          <div class="chapter-header__line"></div>
+        </div>
+
+        <div class="section-intro">
+          <h2 class="section-title">Compártela por WhatsApp o con su código QR único</h2>
+          <p class="section-subtitle">
+            Cada invitación incluye un enlace elegante y un código QR dinámico exclusivo que puedes descargar en alta calidad para imprimir.
+          </p>
+        </div>
+
+        <div class="share-grid">
+          <div class="share-card">
+            <div class="wa-preview-bubble">
+              <img src="assets/images/hero-evento-principal.jpg" alt="Vista previa WhatsApp" class="wa-preview-bubble__img" loading="lazy" />
+              <div class="wa-preview-bubble__text">
+                ¡Estás invitado a celebrar con nosotros! ✨ Aquí están la fecha, el lugar y dónde confirmar:
+                <span class="wa-preview-bubble__link" id="waDynamicLink">evia.mx/invitacion/camila-y-mateo</span>
+              </div>
+            </div>
+
+            <div class="wa-contacts" id="waContactsList">
+              <div class="wa-contact-row">
+                <div class="wa-avatar" style="background:#e81c6e;">T</div>
+                <div class="wa-contact-info">
+                  <div class="wa-contact-name">Tía Lupe</div>
+                  <div class="wa-contact-sub">Familia · 4 lugares</div>
+                </div>
+                <span class="wa-sent-badge">Enviada ✓✓</span>
+              </div>
+              <div class="wa-contact-row">
+                <div class="wa-avatar" style="background:#2d2638;">A</div>
+                <div class="wa-contact-info">
+                  <div class="wa-contact-name">Ana y Leo</div>
+                  <div class="wa-contact-sub">Pareja · 2 lugares</div>
+                </div>
+                <span class="wa-sent-badge">Enviada ✓✓</span>
+              </div>
+              <div class="wa-contact-row">
+                <div class="wa-avatar" style="background:#8b3dff;">G</div>
+                <div class="wa-contact-info">
+                  <div class="wa-contact-name">Grupo de amigos</div>
+                  <div class="wa-contact-sub">12 participantes</div>
+                </div>
+                <span class="wa-sent-badge">Enviada ✓✓</span>
+              </div>
+              <div class="wa-contact-row">
+                <div class="wa-avatar" style="background:#0d9488;">P</div>
+                <div class="wa-contact-info">
+                  <div class="wa-contact-name">Padrinos</div>
+                  <div class="wa-contact-sub">Familia · 6 lugares</div>
+                </div>
+                <span class="wa-sent-badge">Enviada ✓✓</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Real Scannable QR Generator + PNG Download -->
+          <div class="share-card qr-card">
+            <div class="qr-box" id="landingQrBox" aria-label="Código QR dinámico descargable"></div>
+            <h3>QR único listo para imprimir</h3>
+            <p style="margin-bottom:12px;">
+              Prueba escribir el nombre de tu evento para generar su código QR al instante y descargarlo en PNG:
+            </p>
+            <input
+              type="text"
+              id="landingQrSlugInput"
+              class="ai-chat-input__field"
+              value="camila-y-mateo"
+              placeholder="nombre-de-tu-evento"
+              style="width:100%;margin-bottom:10px;border-radius:11px;"
+            />
+            <div style="display:flex;gap:8px;width:100%;flex-wrap:wrap;">
+              <button type="button" id="landingQrDownloadBtn" class="btn-primary btn-primary--sm" style="flex:1;">
+                Descargar QR PNG
+              </button>
+              <a href="crm.html" class="btn-outline-pink" style="padding:8px 14px;font-size:0.78rem;">
+                Gestionar en CRM
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EXTRA DE PLUS · SAVE THE DATE (SCROLL-STICKY PHONE)
+         ==================================================================== -->
+    <section class="std-section" id="save-the-date">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">INCLUIDO EN PLAN PLUS · SAVE THE DATE</span>
+          <h2 class="section-title">¿Aún afinas los detalles? Primero<br />aparta la fecha</h2>
+          <p class="section-subtitle">
+            Envía hoy un Save the Date elegante para bodas, XV años, bautizos o baby showers y revela la invitación completa después en el mismo link.
+          </p>
+        </div>
+
+        <div class="std-layout">
+          <div class="std-steps" id="stdSteps">
+            <div class="std-step is-active" data-std-step="1">
+              <div class="std-step__num">1</div>
+              <h3 class="std-step__title">Comparte la fecha desde hoy</h3>
+              <p class="std-step__desc">
+                Tus invitados ven la portada, la fecha destacada y la cuenta regresiva para apartar el día en su agenda aunque aún no tengas el itinerario final.
+              </p>
+            </div>
+
+            <div class="std-step" data-std-step="2">
+              <div class="std-step__num">2</div>
+              <h3 class="std-step__title">Elige el estilo ideal para tu evento</h3>
+              <p class="std-step__desc">
+                Cuatro presentaciones diseñadas para todo tipo de festejo. Tócalas para previsualizarlas en vivo:
+              </p>
+              <div class="std-style-pills" id="stdStylePills">
+                <button class="std-style-pill is-active" data-std-style="calendario" type="button">Calendario</button>
+                <button class="std-style-pill" data-std-style="editorial" type="button">Editorial</button>
+                <button class="std-style-pill" data-std-style="clasico" type="button">Clásico</button>
+                <button class="std-style-pill" data-std-style="tarjeta" type="button">Tarjeta</button>
+              </div>
+            </div>
+
+            <div class="std-step" data-std-step="3">
+              <div class="std-step__num">3</div>
+              <h3 class="std-step__title">Lo guardan en su calendario en un toque</h3>
+              <p class="std-step__desc">
+                Con un solo clic tus invitados guardan el recordatorio en Google Calendar o en su celular para que nadie falte.
+              </p>
+            </div>
+
+            <div class="std-step" data-std-step="4">
+              <div class="std-step__num">4</div>
+              <h3 class="std-step__title">Cuando estés listo, ¡revelamos la invitación!</h3>
+              <p class="std-step__desc">
+                El mismo enlace se transforma en tu invitación completa con itinerario, mapa, galería, música y confirmación en vivo.
+              </p>
+            </div>
+          </div>
+
+          <div class="std-phone-col">
+            <div class="std-phone">
+              <div class="phone-notch"></div>
+              <div class="std-calendar-toast" id="stdCalendarToast">
+                <i data-lucide="check-circle-2" style="width:14px;height:14px;"></i>
+                <span>Agregado a tu calendario</span>
+              </div>
+              <div class="std-phone__screen" id="stdPhoneScreen"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="std-cta-wrap">
+          <button class="btn-primary" data-open-quote="Plus ($3,500)" type="button">Cotizar plan Plus con Save the Date</button>
+          <div>
+            <button class="std-video-trigger" id="stdQuickTourBtn" type="button">
+              <i data-lucide="play-circle" style="width:15px;height:15px;"></i>
+              <span>Ver transición automática</span>
+            </button>
+          </div>
+          <p class="std-cta-note">Incluido en el plan Plus ($3,500 pago único)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 04: VE EN VIVO QUIÉN CONFIRMA (100% FUNCIONAL SIN COSTO DE BD)
+         ==================================================================== -->
+    <section class="chapter-section" id="cap-quien-viene">
+      <div class="container">
+        <div class="chapter-header">
+          <span class="chapter-header__num">04</span>
+          <div class="chapter-header__meta">
+            <span class="chapter-header__kicker">CAPÍTULO 4</span>
+            <span class="chapter-header__script">Ve quién viene</span>
+          </div>
+          <div class="chapter-header__line"></div>
+        </div>
+
+        <div class="section-intro">
+          <h2 class="section-title">Ve en vivo quién confirma asistencia</h2>
+          <p class="section-subtitle">
+            Pruébalo ahora mismo: cada cliente recibe su propio <strong>enlace privado de respuestas</strong> temporal por evento (sincronizable gratis con Google Sheets o Excel), sin cuotas ni bases de datos costosas.
+          </p>
+        </div>
+
+        <div class="rsvp-grid" id="rsvpDashboard">
+          <!-- Left: Real Functional Live RSVP Board -->
+          <div class="rsvp-card">
+            <div class="rsvp-card__head">
+              <div>
+                <div class="rsvp-count-title"><span id="rsvpLiveNumber">0</span> personas confirmadas</div>
+                <div class="rsvp-count-sub">Demo funcional en vivo · Sincronizado con tus plantillas</div>
+              </div>
+              <a href="rsvp-panel.html?event=demo-evia" target="_blank" rel="noopener" class="ai-replay-btn">
+                <span>Abrir panel completo ↗</span>
+              </a>
+            </div>
+
+            <div class="rsvp-bar" aria-label="Progreso de confirmaciones">
+              <div class="rsvp-bar__seg rsvp-bar__seg--yes" id="rsvpBarYes" style="width:0%"></div>
+              <div class="rsvp-bar__seg rsvp-bar__seg--maybe" id="rsvpBarMaybe" style="width:0%"></div>
+              <div class="rsvp-bar__seg rsvp-bar__seg--no" id="rsvpBarNo" style="width:0%"></div>
+            </div>
+
+            <div class="rsvp-legend">
+              <span><i class="rsvp-dot" style="background:var(--green-rsvp);"></i> Vienen</span>
+              <span><i class="rsvp-dot" style="background:var(--amber-rsvp);"></i> Tal vez</span>
+              <span><i class="rsvp-dot" style="background:#d4cfd6;"></i> No pueden</span>
+            </div>
+
+            <div class="rsvp-list" id="rsvpFeedList"></div>
+
+            <!-- Interactive Live Test Form right on the page! -->
+            <form class="quick-rsvp-box" id="landingQuickRsvpForm">
+              <div style="font-size:0.74rem;font-weight:700;color:var(--ink-800);">
+                ✨ Pruébalo en vivo — registra una confirmación y mira cómo se actualiza al instante:
+              </div>
+              <div class="quick-rsvp-row">
+                <input type="text" id="quickRsvpName" required placeholder="Tu nombre (ej. Familia Torres)" class="ai-chat-input__field" style="border-radius:11px;" />
+                <select id="quickRsvpStatus" class="ai-chat-input__field" style="border-radius:11px;">
+                  <option value="yes">Sí · 2 lugares</option>
+                  <option value="yes4">Sí · 4 lugares</option>
+                  <option value="maybe">Tal vez · 2</option>
+                  <option value="no">No podré</option>
+                </select>
+                <button type="submit" class="ai-chat-input__send" style="border-radius:11px;">Confirmar</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Links con cupo propio + Enlace privado del cliente -->
+          <div class="rsvp-card">
+            <h3 class="bento-card__title" style="margin-bottom:10px;">
+              <span>Cada quien con su lugar</span>
+              <span class="plus-badge">Plus</span>
+            </h3>
+            <p class="bento-card__desc">
+              Genera enlaces con cupo exacto para cada invitado (individual, pareja o familia). Toca uno para abrir una demo real con ese límite:
+            </p>
+            <div class="quota-pills">
+              <button class="quota-pill" data-quota-seats="1" type="button">1 lugar</button>
+              <button class="quota-pill" data-quota-seats="2" type="button">Pareja · 2</button>
+              <button class="quota-pill" data-quota-seats="4" type="button">Familia · 4</button>
+            </div>
+            <div class="quota-preview-toast" id="quotaPreviewToast"></div>
+
+            <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+              <div style="font-size:0.76rem;font-weight:700;color:var(--ink-900);margin-bottom:6px;">
+                Enlace privado para el anfitrión
+              </div>
+              <p class="bento-card__desc" style="margin-bottom:10px;">
+                Al contratar, recibes un link exclusivo para revisar respuestas en vivo, descargar tu lista a Excel (CSV) e imprimir tu libro de mensajes en PDF.
+              </p>
+              <a href="rsvp-panel.html?event=demo-evia" target="_blank" rel="noopener" class="btn-outline-pink" style="width:100%;padding:9px 14px;font-size:0.78rem;">
+                Ver ejemplo de panel en vivo →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PRICING SECTION — BÁSICO $1,800 · ESENCIAL $2,500 · PLUS $3,500 MXN
+         ==================================================================== -->
+    <section class="pricing-section" id="precios">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">PAQUETES TRANSPARENTES · PAGO ÚNICO</span>
+          <h2 class="section-title" style="margin-top:4px;">Elige el paquete ideal para tu evento</h2>
+          <p class="section-subtitle">
+            Un solo pago por evento, sin mensualidades ni costos ocultos. Diseñamos y dejamos lista tu invitación para cualquier celebración.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Básico $1,800 -->
+          <article class="price-card">
+            <div class="price-card__tier">
+              <span class="price-tier-dot" style="background:#f472b6;"></span>
+              <span>Básico</span>
+            </div>
+            <div class="price-card__amount">
+              <span class="price-card__num">$1,800</span>
+              <span class="price-card__per">MXN / evento</span>
+            </div>
+            <div class="price-card__tagline">Elegancia directa para compartir</div>
+            <div class="price-card__sub">Ideal para cumpleaños, bautizos, baby showers y reuniones especiales.</div>
+
+            <ul class="price-features">
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span><strong>Sin marca de agua</strong> ni publicidad externa</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Diseño personalizado desde nuestro catálogo de <strong>25 plantillas premium</strong></span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Animación de apertura tipo <strong>sobre 3D</strong> y música ambiental</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Cuenta regresiva, fecha y ubicación con botón directo a <strong>Google Maps y Waze</strong></span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span><strong>Código QR único</strong> en alta resolución listo para imprimir</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Enlace activo por <strong>6 meses</strong></span>
+              </li>
+              <li class="price-feature price-feature--no">
+                <i data-lucide="x" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Sin panel interactivo de confirmación de asistencia</span>
+              </li>
+            </ul>
+
+            <div class="price-card__upgrade-note">
+              Puedes subir a Esencial o Plus en cualquier momento pagando solo la diferencia.
+            </div>
+            <button class="btn-outline-pink price-card__btn" data-open-quote="Básico ($1,800)" type="button">
+              Cotizar plan Básico
+            </button>
+          </article>
+
+          <!-- Esencial $2,500 (Recomendado) -->
+          <article class="price-card price-card--featured">
+            <span class="price-card__badge">Recomendado</span>
+            <div class="price-card__tier">
+              <span class="price-tier-dot" style="background:#e81c6e;"></span>
+              <span>Esencial</span>
+            </div>
+            <div class="price-card__amount">
+              <span class="price-card__num">$2,500</span>
+              <span class="price-card__per">MXN / evento</span>
+            </div>
+            <div class="price-card__tagline">Para saber exactamente quién viene</div>
+            <div class="price-card__sub">El favorito para XV años, bodas íntimas y fiestas organizadas.</div>
+
+            <ul class="price-features">
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span><strong>Todo lo incluido en el plan Básico</strong></span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span><strong>Confirmación de asistencia (RSVP)</strong> con acompañantes y mensajes</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span><strong>Enlace privado al panel en vivo</strong> con descarga a Excel (CSV)</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span><strong>Galería interactiva</strong> de fotos e <strong>itinerario</strong> de actividades</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Código de vestimenta, <strong>mesa de regalos</strong> y lluvia de sobres</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Portada personalizada asistida con IA y enlace activo por <strong>1 año</strong></span>
+              </li>
+              <li class="price-feature price-feature--no">
+                <i data-lucide="x" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Sin Save the Date previo ni links con cupo individual</span>
+              </li>
+            </ul>
+
+            <div class="price-card__upgrade-note">
+              Sube a Plus cuando quieras pagando solo $1,000 de diferencia.
+            </div>
+            <button class="btn-primary price-card__btn" data-open-quote="Esencial ($2,500)" type="button">
+              Cotizar plan Esencial
+            </button>
+          </article>
+
+          <!-- Plus $3,500 -->
+          <article class="price-card">
+            <div class="price-card__tier">
+              <span class="price-tier-dot" style="background:#c59b57;"></span>
+              <span>Plus</span>
+            </div>
+            <div class="price-card__amount">
+              <span class="price-card__num">$3,500</span>
+              <span class="price-card__per">MXN / evento</span>
+            </div>
+            <div class="price-card__tagline">Experiencia VIP de principio a fin</div>
+            <div class="price-card__sub">Toda la logística de tu boda, XV años o gran evento en un link inolvidable.</div>
+
+            <ul class="price-features">
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span><strong>Todo lo incluido en el plan Esencial</strong></span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span><strong>Save the Date previo</strong> + revelación de invitación completa en el mismo link</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span><strong>Links personalizados con cupo propio</strong> (1 lugar, pareja, familia)</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Efectos cinematográficos de apertura (<strong>humo suave, destellos, pétalos o telón</strong>)</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Secciones completas de <strong>padres, padrinos, hospedaje y transferencia</strong></span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span><strong>Libro de mensajes y recuerdos</strong> descargable en PDF</span>
+              </li>
+              <li class="price-feature">
+                <i data-lucide="check" class="price-feature__icon" style="width:14px;height:14px;"></i>
+                <span>Ajustes ilimitados antes del evento y soporte prioritario por WhatsApp</span>
+              </li>
+            </ul>
+
+            <button class="btn-outline-pink price-card__btn" data-open-quote="Plus ($3,500)" type="button">
+              Cotizar plan Plus
+            </button>
+          </article>
+        </div>
+
+        <div class="pricing-footnote">
+          <p class="pricing-addon">✦ Cotiza hoy sin compromiso y recibe una propuesta pensada para tu celebración</p>
+          <p>Precios en pesos mexicanos (MXN) · Pago único por evento · Entrega garantizada en 24 a 48 horas hábiles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FAQ ACCORDION
+         ==================================================================== -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">DUDAS FRECUENTES</span>
+          <h2 class="section-title" style="margin-top:4px;">Todo lo que necesitas saber antes de cotizar</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BOTTOM GRADIENT CTA BANNER
+         ==================================================================== -->
+    <section class="bottom-cta-section">
+      <div class="container">
+        <div class="bottom-cta-banner">
+          <h2>Haz que tu evento comience con un «¡qué increíble invitación!»</h2>
+          <p>Cotiza hoy en menos de 1 minuto para tu boda, XV años, cumpleaños, bautizo o baby shower.</p>
+          <button class="bottom-cta-btn" data-open-quote="Esencial ($2,500)" type="button">Cotizar ahora</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       DEEP PLUM FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="brand-logo">
+            <span class="brand-logo__mark">E</span>
+            <span>Evia</span>
+          </a>
+          <p>Invitaciones digitales interactivas hechas a tu medida. Diseñamos experiencias memorables para todo tipo de celebración.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>EVENTOS Y PLANTILLAS</h4>
+          <ul>
+            <li><a href="#plantillas" data-jump-cat="boda">Invitaciones de Boda</a></li>
+            <li><a href="#plantillas" data-jump-cat="xv-anos">Invitaciones de XV Años</a></li>
+            <li><a href="#plantillas" data-jump-cat="cumpleanos">Invitaciones de Cumpleaños</a></li>
+            <li><a href="#plantillas" data-jump-cat="bautizo">Invitaciones de Bautizo</a></li>
+            <li><a href="#plantillas" data-jump-cat="baby-shower">Invitaciones de Baby Shower</a></li>
+            <li><a href="#save-the-date">Save the Date Digital</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>HERRAMIENTAS</h4>
+          <ul>
+            <li><a href="crm.html">Gestor de Plantillas (CRM)</a></li>
+            <li><a href="rsvp-panel.html?event=demo-evia">Panel de Confirmaciones en Vivo</a></li>
+            <li><a href="#cap-disenala">Estudio de Portadas con IA</a></li>
+            <li><a href="#precios">Paquetes y Precios</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       FLOATING CHAT WIDGET
+       ====================================================================== -->
+  <button class="floating-chat-btn" id="floatingChatBtn" type="button" aria-label="Abrir chat de asesoría">
+    <i data-lucide="message-circle" style="width:16px;height:16px;color:var(--pink-primary);"></i>
+    <span>Asesoría</span>
+  </button>
+
+  <div class="chat-popover" id="chatPopover" role="dialog" aria-label="Chat de asesoría Evia">
+    <div class="chat-popover__head">
+      <div>
+        <div style="font-size:0.85rem;font-weight:700;">Asesoría Evia</div>
+        <div style="font-size:0.7rem;opacity:0.9;">Te ayudamos a elegir tu paquete</div>
+      </div>
+      <button id="closeChatPopoverBtn" type="button" style="color:#fff;" aria-label="Cerrar">
+        <i data-lucide="x" style="width:16px;height:16px;"></i>
+      </button>
+    </div>
+    <div class="chat-popover__body">
+      <div class="chat-msg chat-msg--bot" style="max-width:100%;">
+        ¡Hola! ✨ ¿Qué evento estás organizando? Bodas, XV años, cumpleaños, bautizos o baby showers.
+      </div>
+      <div class="chat-chips">
+        <button class="chat-chip" data-support-reply="Nuestros paquetes son pago único: Básico $1,800, Esencial $2,500 (con RSVP en vivo y galería) y Plus $3,500 (con Save the Date, cupos y libro PDF)." type="button">Ver paquetes</button>
+        <button class="chat-chip" data-support-reply="¡Claro! Entregamos tu invitación lista en 24 a 48 horas con tu QR único y tu enlace privado de confirmaciones." type="button">Tiempo de entrega</button>
+      </div>
+      <div id="supportReplyBox"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       DYNAMIC TEMPLATE PREVIEW MODAL (Loads actual HTML inside /invitaciones/)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="templateModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="tplModalTitle">
+    <div class="template-modal">
+      <div class="template-modal__header">
+        <span class="template-modal__title" id="tplModalTitle">Vista previa interactiva</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <a id="tplModalOpenNewTab" href="#" target="_blank" rel="noopener" style="font-size:0.72rem;font-weight:700;color:var(--pink-primary);">Pantalla completa ↗</a>
+          <button class="modal-close-btn" id="closeTemplateModalBtn" type="button" aria-label="Cerrar vista previa">
+            <i data-lucide="x" style="width:18px;height:18px;"></i>
+          </button>
+        </div>
+      </div>
+      <div class="template-modal__body">
+        <iframe class="template-modal__iframe" id="tplModalIframe" title="Demo interactiva de invitación"></iframe>
+      </div>
+      <div class="template-modal__footer">
+        <a id="tplModalEditCrmBtn" href="crm.html" class="btn-outline-pink" style="flex:1;padding:10px 12px;font-size:0.8rem;">Personalizar en CRM</a>
+        <button class="btn-primary" id="tplModalQuoteBtn" type="button" style="flex:1;padding:10px 12px;font-size:0.8rem;">Cotizar este diseño</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       INTERACTIVE QUOTE MODAL ("Cotizar ahora")
+       ====================================================================== -->
+  <div class="modal-backdrop" id="quoteModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+    <div class="template-modal" style="height:auto;max-width:430px;">
+      <div class="template-modal__header">
+        <span class="template-modal__title" id="quoteModalTitle">Cotizar mi invitación digital</span>
+        <button class="modal-close-btn" id="closeQuoteModalBtn" type="button" aria-label="Cerrar">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+      <div style="padding:22px 22px 24px;background:#fff;">
+        <div style="text-align:center;margin-bottom:16px;">
+          <div class="brand-logo__mark" style="margin:0 auto 10px;width:40px;height:40px;font-size:1.25rem;">E</div>
+          <h3 style="font-size:1.12rem;font-weight:800;color:var(--ink-900);">Recibe tu cotización al instante</h3>
+          <p style="font-size:0.78rem;color:var(--ink-500);margin-top:4px;">Cuéntanos los detalles de tu celebración y te enviamos propuesta personalizada.</p>
+        </div>
+        <form id="quoteForm" style="display:flex;flex-direction:column;gap:11px;">
+          <div>
+            <label style="font-size:0.72rem;font-weight:700;color:var(--ink-700);display:block;margin-bottom:4px;">Tipo de evento</label>
+            <select id="qEventType" class="ai-chat-input__field" style="width:100%;border-radius:12px;">
+              <option value="Boda">💍 Boda</option>
+              <option value="XV Años">👑 XV Años</option>
+              <option value="Cumpleaños">🥂 Cumpleaños</option>
+              <option value="Bautizo">🕊️ Bautizo</option>
+              <option value="Baby Shower">🧸 Baby Shower</option>
+              <option value="Otro evento">✨ Otro evento especial</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.72rem;font-weight:700;color:var(--ink-700);display:block;margin-bottom:4px;">Paquete de interés</label>
+            <select id="qPlan" class="ai-chat-input__field" style="width:100%;border-radius:12px;">
+              <option value="Básico ($1,800)">Básico — $1,800 MXN</option>
+              <option value="Esencial ($2,500)" selected>Esencial — $2,500 MXN (Recomendado)</option>
+              <option value="Plus ($3,500)">Plus — $3,500 MXN (VIP + Save the Date)</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label style="font-size:0.72rem;font-weight:700;color:var(--ink-700);display:block;margin-bottom:4px;">Tu nombre</label>
+              <input id="qName" type="text" required placeholder="Ej. Sofía" class="ai-chat-input__field" style="width:100%;border-radius:12px;" />
+            </div>
+            <div>
+              <label style="font-size:0.72rem;font-weight:700;color:var(--ink-700);display:block;margin-bottom:4px;">Fecha aproximada</label>
+              <input id="qDate" type="date" class="ai-chat-input__field" style="width:100%;border-radius:12px;" />
+            </div>
+          </div>
+          <div>
+            <label style="font-size:0.72rem;font-weight:700;color:var(--ink-700);display:block;margin-bottom:4px;">Diseño o notas (opcional)</label>
+            <input id="qNotes" type="text" placeholder="Ej. Estilo olivo, colores dorado y vino..." class="ai-chat-input__field" style="width:100%;border-radius:12px;" />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:4px;">Enviar cotización por WhatsApp</button>
+          <p id="quoteSuccessMsg" style="display:none;text-align:center;font-size:0.78rem;color:#15803d;font-weight:600;background:#dcfce7;padding:10px;border-radius:10px;"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       EXTERNAL OPTIMIZED LIBRARIES (CDN)
+       ====================================================================== -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- Application Modules -->
+  <script src="js/data.js" defer></script>
+  <script src="js/rsvp-engine.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
